@@ -123,7 +123,7 @@ const cats=[
  {id:"new-year",name:"New Year's Offer",sub:"$5 each piece",offer:true,items:[
   ["rose","Rose Agate"],["ember","Ember Agate"],["dusk","Dusk Agate"],["heart","Red Heart Agate"],["sea-green","Sea Glass Agate"],
   ["lilac","Lilac Stone"],["honey","Honey Agate"],["sand","Sand Agate"],["milk","Milk Agate"]]},
- {id:"wire-wrapped",name:"Wire Wrapped Crystals & Stones",price:"Price soon",items:[
+ {id:"wire-wrapped",name:"Wire Wrapped Crystals & Stones",price:"Price soon",note:"Limited edition: each piece is one of a kind. We can make similar ones on request.",more:"More coming soon!",items:[
   ["wire1","Amber Swirl","$8"],["wire2","Moon Glow Star","$12"],["wire3","Night Stone","$10"],["wire4","White Spiral","$8"],
   ["wire5","Copper Storm","$8"],["wire6","Sage Wave","$6"],["wire7","Triple Spheres","$6"]]},
  {id:"necklaces",name:"Necklaces",price:"Price soon",items:[
@@ -144,8 +144,9 @@ const slug=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
 const pic=(img,n)=>Array.isArray(img)?`<div class="gal"><div class="track">${img.map((m,i)=>`<img class="ph" src="img/${m}.jpg" alt="${esc(n)}, photo ${i+1}" loading="lazy">`).join("")}</div><span class="cnt">1/${img.length}</span><button class="nx" aria-label="Next photo">›</button></div>`:`<img class="ph" src="img/${img}.jpg" alt="${esc(n)}" loading="lazy">`;
 const CHAINED=/^(new-year|wire-wrapped|necklaces)$/;/* categories worn on a chain */
+const SOLD=new Set(["Moon Glow Star","Night Stone","Night Stone Keychain"]);/* sold, kept on show */
 const INCL=new Set(["Fire Disc","Donut Necklace"]);/* pieces that come with their own chain */
-const item=(d,ch)=>([img,n,p=d,cols])=>`<div class="spot" data-code="${slug(n)}">${pic(img,n)}<p class="nm">${esc(n)}</p>${p?`<p class="p">${esc(p)}</p>`:""}<button class="ord" type="button" data-code="${slug(n)}" data-n="${esc(n)}" data-p="${esc(p)}"${ch?(ch==="pick"?' data-c="pick"':INCL.has(n)?' data-c="inc"':' data-c="1"'):""}${cols?` data-colors="${esc(cols.map((c,i)=>c+"|img/"+img[i+1]+".jpg").join(","))}"`:""}>Order</button></div>`;
+const item=(d,ch)=>([img,n,p=d,cols])=>`<div class="spot" data-code="${slug(n)}">${pic(img,n)}<p class="nm">${esc(n)}</p>${p?`<p class="p">${esc(p)}</p>`:""}<button class="ord" type="button" data-code="${slug(n)}" data-n="${esc(n)}" data-p="${esc(p)}"${ch?(ch==="pick"?' data-c="pick"':INCL.has(n)?' data-c="inc"':' data-c="1"'):""}${SOLD.has(n)?" disabled":""}${cols?` data-colors="${esc(cols.map((c,i)=>c+"|img/"+img[i+1]+".jpg").join(","))}"`:""}>${SOLD.has(n)?"Sold":"Order"}</button></div>`;
 const spots=o=>Array.from({length:4},()=>`<div class="spot"><div class="ph">Photo</div><p>Piece name</p><p class="p">${o?"$5":"Price"}</p></div>`).join("");
 document.getElementById("nav").innerHTML=cats.map(c=>`<a href="#${c.id}">${esc(c.name)}</a>`).join("")+`<a href="#customize">Customize your piece!</a>`;
 document.getElementById("main").innerHTML=cats.map(c=>`<section id="${c.id}" class="${c.offer?"offer":""}"><div class="w" style="display:grid;gap:18px">
@@ -235,9 +236,9 @@ sh.querySelector(".shx").addEventListener("click",shut);sh.addEventListener("cli
 /* Names, prices and status from ray's Google Sheet; built-in values stay when the sheet can't be read */
 Sheet.load().then(map=>{if(!map)return;
  document.querySelectorAll(".spot[data-code]").forEach(sp=>{const o=sp.querySelector(".ord"),pe=sp.querySelector(".p");
-  const v=Sheet.apply(map[sp.dataset.code],{name:o.dataset.n,price:o.dataset.p});
+  if(!map[sp.dataset.code])return;const v=Sheet.apply(map[sp.dataset.code],{name:o.dataset.n,price:o.dataset.p});
   sp.querySelector(".nm").textContent=v.name;o.dataset.n=v.name;o.dataset.p=v.price;if(pe)pe.textContent=v.price;
-  sp.hidden=v.status==="hidden";o.disabled=v.status==="sold";o.textContent=v.status==="sold"?"Sold out":"Order"});
+  sp.hidden=v.status==="hidden";o.disabled=v.status==="sold";o.textContent=v.status==="sold"?"Sold":"Order"});
  document.querySelectorAll("#main section").forEach(sc=>{const all=sc.querySelectorAll(".spot[data-code]");if(!all.length)return;
   const gone=[...all].every(x=>x.hidden);sc.hidden=gone;const a=document.querySelector(`nav a[href="#${sc.id}"]`);if(a)a.hidden=gone});
 });
