@@ -62,6 +62,11 @@ section+section:not(.offer){border-top:1px solid var(--line)}
 @media(max-width:700px){.row{grid-auto-columns:calc((100% - 16px)/2)}}
 section:not(.offer) .row{grid-auto-flow:row;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible;scroll-snap-type:none;row-gap:24px}
 @media(max-width:700px){section:not(.offer) .row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cz{border-top:1px solid var(--line)}.czf{display:grid;gap:14px}.czf fieldset{border:0;margin:0;padding:0;display:grid;gap:8px}.czf legend{padding:0;margin-bottom:8px;font-weight:500}
+.tys{display:flex;flex-wrap:wrap;gap:8px}.ty{position:relative;cursor:pointer}.ty input{position:absolute;opacity:0;pointer-events:none}.ty span{display:inline-block;padding:9px 14px;min-height:40px;border:1px solid var(--line);border-radius:99px;background:#fff}
+.ty input:checked+span{border:1.5px solid #1a1512;font-weight:500}.ty input:focus-visible+span{outline:2px solid #1a1512;outline-offset:2px}
+.fl{display:grid;gap:6px;font-weight:500}.fl[hidden]{display:none}.fl :is(input,textarea){font:inherit;font-weight:400;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;resize:vertical;background:#fff;color:inherit}
+.czn{margin:0;color:var(--muted);font-size:15px}#czbox{display:grid;gap:10px;max-width:420px}
 .spot{scroll-snap-align:start;display:grid;gap:6px}.spot[hidden],section[hidden],nav a[hidden]{display:none}.ord:disabled{opacity:.55;cursor:default}
 .ph{aspect-ratio:4/5;border:1.5px dashed var(--line);border-radius:6px;display:grid;place-items:center;color:var(--muted);font-size:14px;background:var(--card)}
 .offer .ph{border-color:rgba(251,238,226,.35);background:rgba(255,255,255,.06);color:var(--offer-ink)}
@@ -97,9 +102,19 @@ footer{border-top:1px solid var(--line);padding-block:28px;color:var(--muted);fo
 <div class="stars" id="stars" aria-hidden="true"></div>
 <div class="brand"><h1 class="logo"><img src="img/logo-libra.jpg" alt="Aetheria" width="563" height="704"></h1></div><header><div class="w bar"><nav id="nav"></nav></div></header>
 <main id="main"></main>
+<section id="customize" class="cz"><div class="w" style="display:grid;gap:14px;max-width:640px">
+<div><h2>Customize your piece!</h2><p class="sub">Tell us your idea and we'll make it for you. The price depends on the design, and we'll confirm it with you in the chat.</p></div>
+<form id="czf" class="czf" novalidate>
+<fieldset><legend>What kind of piece?</legend><div class="tys"><label class="ty"><input type="radio" name="cz-type" value="Charm"><span>Charm</span></label><label class="ty"><input type="radio" name="cz-type" value="Keychain"><span>Keychain</span></label><label class="ty"><input type="radio" name="cz-type" value="Necklace"><span>Necklace</span></label><label class="ty"><input type="radio" name="cz-type" value="Bracelet"><span>Bracelet</span></label><label class="ty"><input type="radio" name="cz-type" value="Arm cuff"><span>Arm cuff</span></label><label class="ty"><input type="radio" name="cz-type" value="Phone accessory"><span>Phone accessory</span></label><label class="ty"><input type="radio" name="cz-type" value="Matching"><span>Matching</span></label><label class="ty"><input type="radio" name="cz-type" value="Other"><span>Other</span></label></div></fieldset>
+<label class="fl" id="czm" hidden>How many pieces, and which types?<input id="cz-match" type="text" autocomplete="off" placeholder="e.g. 2 matching bracelets"></label>
+<label class="fl">Describe your idea<textarea id="cz-desc" rows="4" placeholder="Colors, stones, size, who it's for…"></textarea></label>
+<p class="czn">📷 After your message, send your reference photo in the same chat. Only we will see it.</p>
+<p class="o-need" id="czneed" hidden></p>
+<div class="box" id="czbox"><a class="ob o-wa" target="_blank" rel="noopener">Send on WhatsApp</a><button class="ob o-igb" type="button">Send on Instagram</button><div class="o-igs" hidden><p class="o-igt"></p><textarea class="o-igm" readonly rows="5" hidden></textarea><a class="ob" href="https://ig.me/m/aetheria_i0" target="_blank" rel="noopener">Open Instagram</a></div></div>
+</form></div></section>
 <div class="sh" id="sh" hidden><div class="shb" role="dialog" aria-modal="true" aria-labelledby="shn"><button class="shx" type="button" aria-label="Close">×</button><p class="shn" id="shn"></p><p class="shp" id="shp"></p><div class="o-colors" hidden></div><div class="o-tone" hidden></div><div class="o-chains" hidden></div><p class="o-total" hidden></p><p class="o-need" hidden>Please choose a color first.</p><a class="ob o-wa" target="_blank" rel="noopener">Order on WhatsApp</a><button class="ob o-igb" type="button">Order on Instagram</button><div class="o-igs" hidden><p class="o-igt"></p><textarea class="o-igm" readonly rows="5" hidden></textarea><a class="ob" href="https://ig.me/m/aetheria_i0" target="_blank" rel="noopener">Open Instagram</a></div><p class="shd">WhatsApp +961 76 914 258 · Instagram @aetheria_i0</p></div></div>
 <footer><div class="w">Aetheria · Handmade crystal &amp; accessories · Delivery all over Lebanon · Whish / COD</div></footer>
-<script src="order.js?v=bfa50a2f"></script>
+<script src="order.js?v=ca33852f"></script>
 <script src="sheet.js?v=8487659c"></script>
 <script>
 {
@@ -132,7 +147,7 @@ const CHAINED=/^(new-year|wire-wrapped|necklaces)$/;/* categories worn on a chai
 const INCL=new Set(["Fire Disc","Donut Necklace"]);/* pieces that come with their own chain */
 const item=(d,ch)=>([img,n,p=d,cols])=>`<div class="spot" data-code="${slug(n)}">${pic(img,n)}<p class="nm">${esc(n)}</p>${p?`<p class="p">${esc(p)}</p>`:""}<button class="ord" type="button" data-code="${slug(n)}" data-n="${esc(n)}" data-p="${esc(p)}"${ch?(ch==="pick"?' data-c="pick"':INCL.has(n)?' data-c="inc"':' data-c="1"'):""}${cols?` data-colors="${esc(cols.map((c,i)=>c+"|img/"+img[i+1]+".jpg").join(","))}"`:""}>Order</button></div>`;
 const spots=o=>Array.from({length:4},()=>`<div class="spot"><div class="ph">Photo</div><p>Piece name</p><p class="p">${o?"$5":"Price"}</p></div>`).join("");
-document.getElementById("nav").innerHTML=cats.map(c=>`<a href="#${c.id}">${esc(c.name)}</a>`).join("");
+document.getElementById("nav").innerHTML=cats.map(c=>`<a href="#${c.id}">${esc(c.name)}</a>`).join("")+`<a href="#customize">Customize your piece!</a>`;
 document.getElementById("main").innerHTML=cats.map(c=>`<section id="${c.id}" class="${c.offer?"offer":""}"><div class="w" style="display:grid;gap:18px">
 ${c.offer?"<div class=\"ohd\"><div>":"<div>"}<h2>${c.offer?esc(c.name).replace("Offer","<span>Offer</span>"):esc(c.name)}</h2>${c.offer?`<p class="sub">${esc(c.sub)}</p></div><div class="cd" id="cd"></div>`:c.note?`<p class="sub">${esc(c.note)}</p>`:""}</div>
 ${c.soon?`<p class="soon">Coming soon</p>`:`<div class="row">${c.items?c.items.map(item(c.price??"$5",CHAINED.test(c.id))).join(""):spots(c.offer)}</div>${(c.parts||[]).map(pt=>`<h3 class="part">${esc(pt.name)}</h3><div class="row">${pt.items.map(item(c.price||"$5",pt.name==="Simple Wire"?"pick":CHAINED.test(c.id))).join("")}</div>`).join("")}${c.more?`<p class="more">${esc(c.more)}</p>`:""}`}</div></section>`).join("");
@@ -207,6 +222,16 @@ document.getElementById("main").addEventListener("click",e=>{const b=e.target.cl
  Order.setup(sh.querySelector(".shb"),{name:n,price:p,chain:b.dataset.c==="inc"?"included":b.dataset.c==="pick"?"pick":b.dataset.c==="1",colors:(b.dataset.colors||"").split(",").filter(Boolean).map(x=>{const[name,img]=x.split("|");return{name,img}}),link:SITE?SITE+"p/"+b.dataset.code+".html":""});
  sh.hidden=false;document.body.style.overflow="hidden";sh.querySelector(".shx").focus()});
 sh.querySelector(".shx").addEventListener("click",shut);sh.addEventListener("click",e=>{if(e.target===sh)shut()});addEventListener("keydown",e=>{if(e.key==="Escape"&&!sh.hidden)shut()});
+/* Customize your piece: build the message from the form; the photo is sent in the chat */
+{const f=document.getElementById("czf"),box=document.getElementById("czbox"),need=document.getElementById("czneed"),m=document.getElementById("czm");
+ const val=()=>{const t=f.querySelector("input[name=cz-type]:checked")?.value||"",d=document.getElementById("cz-desc").value.trim(),mm=document.getElementById("cz-match").value.trim();
+  const lines=["Hi Aetheria! I'd like a custom piece ✨","Type: "+(t||"not chosen")];if(t==="Matching"&&mm)lines.push("Pieces: "+mm);lines.push("Idea: "+(d||"-"),"I'll send my reference photo next 📷");
+  return{t,d,text:lines.join("\n")}};
+ const upd=()=>{const v=val();m.hidden=v.t!=="Matching";box.querySelector(".o-wa").href="https://wa.me/96176914258?text="+encodeURIComponent(v.text);box.querySelector(".o-igb").hidden=false;box.querySelector(".o-igs").hidden=true};
+ const blocked=e=>{const v=val(),miss=!v.t?"Please choose the kind of piece first.":!v.d?"Please describe your idea first.":"";if(!miss){need.hidden=true;return false}e.preventDefault();need.textContent=miss;need.hidden=false;return true};
+ f.addEventListener("input",()=>{need.hidden=true;upd()});f.addEventListener("change",()=>{need.hidden=true;upd()});f.addEventListener("submit",e=>e.preventDefault());
+ box.querySelector(".o-wa").addEventListener("click",blocked);
+ box.querySelector(".o-igb").addEventListener("click",e=>{if(blocked(e))return;Order.copy(box,val().text)});upd()}
 /* Names, prices and status from ray's Google Sheet; built-in values stay when the sheet can't be read */
 Sheet.load().then(map=>{if(!map)return;
  document.querySelectorAll(".spot[data-code]").forEach(sp=>{const o=sp.querySelector(".ord"),pe=sp.querySelector(".p");
@@ -233,9 +258,9 @@ const placeStars=(Wd,H,busy,band,col)=>{let h="";
   h+=`<svg style="left:${px.toFixed(0)}px;top:${py.toFixed(0)}px" width="1" height="1"><g><path d="${star(sz)}" fill="${col}"/>${trail}</g></svg>`;break}}
  return h};
 const drawStars=()=>{const L=document.getElementById("stars"),H=document.documentElement.scrollHeight,Wd=document.documentElement.clientWidth,sy=scrollY;seed=7;
- const busy=[...document.querySelectorAll("header,.brand,.chains,.offer,.cd,h2,.part,.sub,.spot img,.gal,.spot p,.ord,.soon,.more,footer div,.cnt,.nx")].map(e=>{const r=e.getBoundingClientRect();return[r.left,r.top+sy,r.right,r.bottom+sy]});
+ const busy=[...document.querySelectorAll("header,.cz .w,.brand,.czf,.chains,.offer,.cd,h2,.part,.sub,.spot img,.gal,.spot p,.ord,.soon,.more,footer div,.cnt,.nx")].map(e=>{const r=e.getBoundingClientRect();return[r.left,r.top+sy,r.right,r.bottom+sy]});
  L.innerHTML=placeStars(Wd,H,busy,Wd<700?95:90,"#1a1512")};
-addEventListener("load",drawStars);drawStars();document.fonts?.ready.then(drawStars);let lastH=0;new ResizeObserver(()=>{const h=document.getElementById("main").offsetHeight;if(Math.abs(h-lastH)>4){lastH=h;drawStars()}}).observe(document.getElementById("main"));let rw=innerWidth;addEventListener("resize",()=>{if(innerWidth!==rw){rw=innerWidth;drawStars()}});
+addEventListener("load",drawStars);drawStars();document.fonts?.ready.then(drawStars);let lastH=0;const starRO=new ResizeObserver(()=>{const h=document.getElementById("main").offsetHeight+document.getElementById("customize").offsetHeight;if(Math.abs(h-lastH)>4){lastH=h;drawStars()}});[document.getElementById("main"),document.getElementById("customize")].forEach(el=>starRO.observe(el));let rw=innerWidth;addEventListener("resize",()=>{if(innerWidth!==rw){rw=innerWidth;drawStars()}});
 }
 </script>
 </body>

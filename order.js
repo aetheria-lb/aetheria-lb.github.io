@@ -73,5 +73,5 @@ window.Order = (() => {
     box.querySelector(".o-igb").onclick = e => { if (!blocked(e)) copy(box, msg().text) };
     update();
   };
-  return { setup };
+  return { setup, copy };
 })();
