@@ -25,10 +25,10 @@ html{scroll-padding-top:72px}
 .chains{padding-block:18px;color:var(--muted);font-size:15px;line-height:1.6}.chains p{margin:0}
 header{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2}
 .bar{display:flex;align-items:center;gap:20px;padding-block:14px;flex-wrap:wrap}
-.logo{font:600 28px/1 "Cormorant Garamond",Georgia,serif;letter-spacing:.12em;margin:0}
-nav{display:flex;gap:18px;overflow-x:auto;flex:1}nav a:first-child{margin-left:auto}
+.brand{text-align:center;padding-top:14px;background:var(--bg)}.logo{margin:0;line-height:0}.logo img{height:110px;width:auto;mix-blend-mode:multiply}
+nav{display:flex;gap:18px;overflow-x:auto;flex:1}nav a:first-child{margin-left:auto}nav a:last-child{margin-right:auto}
 nav a{flex:none;color:var(--muted);text-decoration:none;white-space:nowrap;font-size:15px;padding-block:8px}
-@media(max-width:900px){nav a:first-child{margin-left:0}nav{flex-basis:100%;justify-content:flex-start;gap:20px;padding-bottom:2px}.bar{gap:6px}}
+@media(max-width:900px){nav a:first-child{margin-left:0}nav a:last-child{margin-right:0}nav{flex-basis:100%;justify-content:flex-start;gap:20px;padding-bottom:2px}.bar{gap:6px}}
 nav a:hover,nav a:focus-visible{color:var(--ink)}
 h2{font:600 clamp(32px,5vw,46px)/1.05 "Cormorant Garamond",Georgia,serif;margin:0}
 .sub{margin:0;white-space:pre-line;color:var(--muted)}
@@ -96,7 +96,7 @@ footer{border-top:1px solid var(--line);padding-block:28px;color:var(--muted);fo
 </head>
 <body>
 <div class="stars" id="stars" aria-hidden="true"></div>
-<header><div class="w bar"><p class="logo">AETHERIA</p><nav id="nav"></nav></div></header>
+<div class="brand"><h1 class="logo"><img src="img/logo-libra.jpg" alt="Aetheria" width="563" height="704"></h1></div><header><div class="w bar"><nav id="nav"></nav></div></header>
 <div class="w chains"><p>+$0.5 adjustable black chain</p><p>+$1.5 stainless steel chain (silver-gold)</p><p>Delivery: $3 in Beirut · $4 outside Beirut</p></div>
 <main id="main"></main>
 <div class="sh" id="sh" hidden><div class="shb" role="dialog" aria-modal="true" aria-labelledby="shn"><button class="shx" type="button" aria-label="Close">×</button><p class="shn" id="shn"></p><p class="shp" id="shp"></p><p class="shd">Delivery: $3 in Beirut · $4 outside Beirut</p><a class="ob wa" id="wa" target="_blank" rel="noopener">Order on WhatsApp</a><button class="ob ig" id="igb" type="button">Order on Instagram</button><div class="igs" id="igs" hidden><p class="igt" id="igt"></p><textarea id="igm" readonly rows="3" hidden></textarea><a class="ob ig" href="https://ig.me/m/aetheria_i0" target="_blank" rel="noopener">Open Instagram</a></div><p class="shd">WhatsApp +961 76 914 258 · Instagram @aetheria_i0</p></div></div>
@@ -229,7 +229,7 @@ const placeStars=(Wd,H,busy,band,col)=>{let h="";
   h+=`<svg style="left:${px.toFixed(0)}px;top:${py.toFixed(0)}px" width="1" height="1"><g><path d="${star(sz)}" fill="${col}"/>${trail}</g></svg>`;break}}
  return h};
 const drawStars=()=>{const L=document.getElementById("stars"),H=document.documentElement.scrollHeight,Wd=document.documentElement.clientWidth,sy=scrollY;seed=7;
- const busy=[...document.querySelectorAll("header,.chains,.offer,.cd,h2,.part,.sub,.spot img,.gal,.spot p,.ord,.soon,.more,footer div,.cnt,.nx")].map(e=>{const r=e.getBoundingClientRect();return[r.left,r.top+sy,r.right,r.bottom+sy]});
+ const busy=[...document.querySelectorAll("header,.brand,.chains,.offer,.cd,h2,.part,.sub,.spot img,.gal,.spot p,.ord,.soon,.more,footer div,.cnt,.nx")].map(e=>{const r=e.getBoundingClientRect();return[r.left,r.top+sy,r.right,r.bottom+sy]});
  L.innerHTML=placeStars(Wd,H,busy,Wd<700?95:90,"#1a1512")};
 addEventListener("load",drawStars);drawStars();document.fonts?.ready.then(drawStars);let lastH=0;new ResizeObserver(()=>{const h=document.getElementById("main").offsetHeight;if(Math.abs(h-lastH)>4){lastH=h;drawStars()}}).observe(document.getElementById("main"));let rw=innerWidth;addEventListener("resize",()=>{if(innerWidth!==rw){rw=innerWidth;drawStars()}});
 }
