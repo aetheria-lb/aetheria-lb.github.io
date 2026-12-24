@@ -25,14 +25,23 @@ window.Order = (() => {
   const setup = (box, { name, price, chain, link, colors }) => {
     const base = /^\$(\d+(\.\d+)?)/.exec(price || "");
     const list = box.querySelector(".o-chains"), total = box.querySelector(".o-total");
-    let pick = null, color = null;
+    let pick = null, color = null, tone = null;
     const cl = box.querySelector(".o-colors"), need = box.querySelector(".o-need");
     colors = colors || [];
     cl.hidden = !colors.length; need.hidden = true;
     cl.innerHTML = colors.length ? `<p class="o-h">Choose a color</p><div class="o-cs">` + colors.map(c =>
       `<label class="o-col"><input type="radio" name="o-color" value="${esc(c.name)}"><img src="${esc(c.img)}" alt=""><span>${esc(c.name)}</span></label>`).join("") + `</div>` : "";
     cl.onchange = e => { if (!e.target.matches("input")) return; color = e.target.value; need.hidden = true; update() };
-    const blocked = e => { if (colors.length && !color) { e.preventDefault(); need.hidden = false; cl.scrollIntoView({ block: "center", behavior: "smooth" }); return true } return false };
+    const tn = box.querySelector(".o-tone");
+    tn.hidden = chain !== "pick";
+    tn.innerHTML = chain === "pick" ? `<p class="o-h">Chain included: choose silver or gold</p><div class="o-ts">` +
+      ["Silver", "Gold"].map(t => `<label class="o-c"><input type="radio" name="o-tone" value="${t}"><span>${t}</span></label>`).join("") + `</div>` : "";
+    tn.onchange = e => { if (!e.target.matches("input")) return; tone = e.target.value; need.hidden = true; update() };
+    const blocked = e => {
+      const miss = colors.length && !color ? [cl, "Please choose a color first."] : chain === "pick" && !tone ? [tn, "Please choose silver or gold first."] : null;
+      if (!miss) return false;
+      e.preventDefault(); need.textContent = miss[1]; need.hidden = false; miss[0].scrollIntoView({ block: "center", behavior: "smooth" }); return true;
+    };
     list.hidden = chain !== true;
     list.innerHTML = chain === true ? `<p class="o-h">Add a chain (optional)</p>` + CHAINS.map(([id, label, add]) =>
       `<label class="o-c"><input type="checkbox" value="${id}"><span>${esc(label)}</span><b>+${money(add)}</b></label>`).join("") : "";
@@ -42,6 +51,7 @@ window.Order = (() => {
       if (colors.length) lines.push(`Color: ${color || "not chosen"}`);
       if (price) lines.push(`Price: ${price}`);
       if (chain === "included") lines.push("Chain: included");
+      else if (chain === "pick") lines.push(`Chain: included, ${tone ? tone.toLowerCase() : "not chosen"}`);
       else if (chain) lines.push(`Chain: ${c ? `${c[1]} (+${money(c[2])})` : "no chain"}`);
       if (sum !== null) lines.push(`Total: ${money(sum)} + delivery`);
       if (link) lines.push(link);
