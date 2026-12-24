@@ -7,6 +7,7 @@
 <meta property="og:image" content="https://aetheria-lb.github.io/img/neck13a.jpg">
 <meta property="og:url" content="https://aetheria-lb.github.io/p/polished-stone-pendant.html">
 <meta property="og:type" content="product">
+<link rel="stylesheet" href="../order.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500&display=swap">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#fff;color:#2a211b;font:16px/1.55 Jost,system-ui,sans-serif}
@@ -14,20 +15,12 @@ main{max-width:560px;margin:0 auto;padding:20px 16px 40px;display:grid;gap:12px}
 .logo{display:inline-block;line-height:0}.logo img{height:72px;width:auto;mix-blend-mode:multiply}
 .pics{display:grid;gap:10px}.pics img{width:100%;border-radius:14px;display:block}
 h1{font:600 38px/1.05 "Cormorant Garamond",Georgia,serif;margin:6px 0 0}.pr{margin:0;color:#7a6a5c;font-size:18px}.c{margin:0;color:#7a6a5c;font-size:14px}
-a.ob{display:block;text-align:center;padding:14px;border-radius:12px;text-decoration:none;font-weight:500;color:#fff}.wa{background:#1f8f4e}.ig{background:#1a1512}
-button.ob{width:100%;border:0;font:inherit;font-weight:500;cursor:pointer}.ob[hidden]{display:none}.igs{display:grid;gap:8px}.igs[hidden]{display:none}.igt{text-align:center;font-weight:500;margin:0}#igm{width:100%;font:inherit;font-size:16px;padding:8px;border:1px solid #d9cfc4;border-radius:10px;resize:none}
-.n{font-size:13px;color:#7a6a5c;margin:0}.all{color:#2a211b}
+.box{display:grid;gap:10px}.n{font-size:13px;color:#7a6a5c;margin:0}.all{color:#2a211b}
 </style></head><body><main>
 <a class="logo" href="../"><img src="../img/logo-libra.jpg" alt="Aetheria" width="563" height="704"></a>
 <div class="pics"><img src="../img/neck13a.jpg" alt="Polished Stone Pendant"><img src="../img/neck13b.jpg" alt="Polished Stone Pendant"><img src="../img/neck13c.jpg" alt="Polished Stone Pendant"><img src="../img/neck13d.jpg" alt="Polished Stone Pendant"></div>
 <h1>Polished Stone Pendant</h1><p class="pr">$5 · choice of stone</p><p class="c">Necklaces</p>
-<p class="n">+$0.5 adjustable black chain · +$1.5 stainless steel chain (silver-gold)<br>Delivery: $3 in Beirut · $4 outside Beirut</p>
-<a class="ob wa" href="https://wa.me/96176914258?text=Hi%20Aetheria!%20I'd%20like%20to%20order%3A%20Polished%20Stone%20Pendant%20(%245%20%C2%B7%20choice%20of%20stone)%0Ahttps%3A%2F%2Faetheria-lb.github.io%2Fp%2Fpolished-stone-pendant.html">Order on WhatsApp</a>
-<button class="ob ig" id="igb" type="button">Order on Instagram</button><div class="igs" id="igs" hidden><p class="igt" id="igt"></p><textarea id="igm" readonly rows="3" hidden></textarea><a class="ob ig" href="https://ig.me/m/aetheria_i0">Open Instagram</a></div>
+<p class="n">Delivery: $3 in Beirut · $4 outside Beirut</p>
+<div class="box"><div class="o-chains" hidden></div><p class="o-total" hidden></p><a class="ob o-wa" href="https://wa.me/96176914258">Order on WhatsApp</a><button class="ob o-igb" type="button">Order on Instagram</button><div class="o-igs" hidden><p class="o-igt"></p><textarea class="o-igm" readonly rows="5" hidden></textarea><a class="ob" href="https://ig.me/m/aetheria_i0">Open Instagram</a></div></div>
 <a class="all" href="../">See all pieces</a>
-</main><script>{const m="Hi Aetheria! I'd like to order: Polished Stone Pendant ($5 · choice of stone)\nhttps://aetheria-lb.github.io/p/polished-stone-pendant.html";
-const igCopy=m=>{const b=document.getElementById("igb"),st=document.getElementById("igs"),t=document.getElementById("igt"),ta=document.getElementById("igm");
- const done=ok=>{b.hidden=true;st.hidden=false;ta.value=m;ta.hidden=ok;t.textContent=ok?"Your order is copied! Just paste it in the chat 🤍":"Copy this message, then paste it in the chat:";if(!ok){ta.focus();ta.select()}};
- const old=()=>{try{ta.value=m;ta.hidden=false;ta.select();ta.setSelectionRange(0,m.length);return document.execCommand("copy")}catch(e){return false}};
- try{navigator.clipboard.writeText(m).then(()=>done(true),()=>done(old()))}catch(e){done(old())}};
-document.getElementById("igb").addEventListener("click",()=>igCopy(m))}</script></body></html>
+</main><script src="../order.js"></script><script>Order.setup(document.querySelector(".box"),{"name":"Polished Stone Pendant","price":"$5 · choice of stone","chain":true,"link":"https://aetheria-lb.github.io/p/polished-stone-pendant.html"})</script></body></html>

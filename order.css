@@ -1,0 +1,11 @@
+/* Order box shared by the home page and the piece pages */
+.ob{display:block;width:100%;box-sizing:border-box;text-align:center;padding:13px;border-radius:12px;border:1.5px solid #1a1512;background:#fff;color:#1a1512;font:inherit;font-size:16px;font-weight:500;line-height:1.3;text-decoration:none;cursor:pointer;-webkit-appearance:none;appearance:none}
+.ob:focus-visible{outline:2px solid #1a1512;outline-offset:2px}
+.ob[hidden],.o-igs[hidden],.o-chains[hidden],.o-total[hidden],.o-igm[hidden]{display:none}
+.o-chains{display:grid;gap:6px}.o-h{margin:0;font-size:14px;color:#6b5f55}
+.o-c{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 12px;border:1px solid #e2d6c6;border-radius:10px;cursor:pointer;color:#1a1512}
+.o-c input{width:20px;height:20px;accent-color:#1a1512;margin:0;flex:none}.o-c span{flex:1}.o-c b{font-weight:500}
+.o-c:has(input:checked){border-color:#1a1512}
+.o-total{margin:0;font-weight:500;color:#1a1512}
+.o-igs{display:grid;gap:8px}.o-igt{margin:0;text-align:center;font-weight:500;color:#1a1512}
+.o-igm{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:8px;border:1px solid #d9cfc4;border-radius:10px;resize:none}

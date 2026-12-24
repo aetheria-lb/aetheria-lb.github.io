@@ -12,6 +12,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://aetheria-lb.github.io/">
 <meta property="og:type" content="website">
+<link rel="stylesheet" href="order.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500&display=swap">
 <style>
 :root{color-scheme:light;
@@ -80,8 +81,6 @@ section:not(.offer) .row{grid-auto-flow:row;grid-template-columns:repeat(4,minma
 .shb{position:relative;width:min(480px,100%);background:#fff;color:#1a1512;border-radius:18px 18px 0 0;padding:22px 20px max(20px,env(safe-area-inset-bottom));display:grid;gap:10px}
 .shb p{margin:0}.shn{font:600 24px/1.15 "Cormorant Garamond",Georgia,serif;padding-right:36px}.shp{color:#6b5f55}.shd{font-size:13px;color:#6b5f55}
 .shx{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;background:none;font-size:28px;line-height:1;color:#1a1512;cursor:pointer}
-button.ob{width:100%;border:0;font:inherit;font-weight:500;cursor:pointer}.ob[hidden]{display:none}.igs{display:grid;gap:8px}.igs[hidden]{display:none}.igt{text-align:center;font-weight:500}#igm{width:100%;font:inherit;font-size:16px;padding:8px;border:1px solid #d9cfc4;border-radius:10px;resize:none}
-.ob{display:block;text-align:center;padding:13px;border-radius:12px;text-decoration:none;font-weight:500;color:#fff}.wa{background:#1f8f4e}.ig{background:#1a1512}
 .spot p{margin:0;font-size:15px}.spot .p{color:var(--muted)}
 .offer .spot .p{color:var(--gold);opacity:1}
 .stars{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
@@ -99,8 +98,9 @@ footer{border-top:1px solid var(--line);padding-block:28px;color:var(--muted);fo
 <div class="brand"><h1 class="logo"><img src="img/logo-libra.jpg" alt="Aetheria" width="563" height="704"></h1></div><header><div class="w bar"><nav id="nav"></nav></div></header>
 <div class="w chains"><p>+$0.5 adjustable black chain</p><p>+$1.5 stainless steel chain (silver-gold)</p><p>Delivery: $3 in Beirut · $4 outside Beirut</p></div>
 <main id="main"></main>
-<div class="sh" id="sh" hidden><div class="shb" role="dialog" aria-modal="true" aria-labelledby="shn"><button class="shx" type="button" aria-label="Close">×</button><p class="shn" id="shn"></p><p class="shp" id="shp"></p><p class="shd">Delivery: $3 in Beirut · $4 outside Beirut</p><a class="ob wa" id="wa" target="_blank" rel="noopener">Order on WhatsApp</a><button class="ob ig" id="igb" type="button">Order on Instagram</button><div class="igs" id="igs" hidden><p class="igt" id="igt"></p><textarea id="igm" readonly rows="3" hidden></textarea><a class="ob ig" href="https://ig.me/m/aetheria_i0" target="_blank" rel="noopener">Open Instagram</a></div><p class="shd">WhatsApp +961 76 914 258 · Instagram @aetheria_i0</p></div></div>
+<div class="sh" id="sh" hidden><div class="shb" role="dialog" aria-modal="true" aria-labelledby="shn"><button class="shx" type="button" aria-label="Close">×</button><p class="shn" id="shn"></p><p class="shp" id="shp"></p><p class="shd">Delivery: $3 in Beirut · $4 outside Beirut</p><div class="o-chains" hidden></div><p class="o-total" hidden></p><a class="ob o-wa" target="_blank" rel="noopener">Order on WhatsApp</a><button class="ob o-igb" type="button">Order on Instagram</button><div class="o-igs" hidden><p class="o-igt"></p><textarea class="o-igm" readonly rows="5" hidden></textarea><a class="ob" href="https://ig.me/m/aetheria_i0" target="_blank" rel="noopener">Open Instagram</a></div><p class="shd">WhatsApp +961 76 914 258 · Instagram @aetheria_i0</p></div></div>
 <footer><div class="w">Aetheria · Handmade crystal &amp; accessories · Delivery all over Lebanon · Whish / COD</div></footer>
+<script src="order.js"></script>
 <script>
 {
 const CHAIN="+$0.5 adjustable black chain\n+$1.5 stainless steel chain (silver-gold)";
@@ -124,20 +124,17 @@ const cats=[
  {id:"custom",name:"Custom Orders",price:"",items:[[["cus1a","cus1b","cus1c"],"Lilac Pearl Star Necklace"],["cus2","Golden Shell Pendant"],["cus3","White Moon Spiral"]]}
 ];
 cats.sort((a,b)=>!!b.items-!!a.items);
-const igCopy=m=>{const b=document.getElementById("igb"),st=document.getElementById("igs"),t=document.getElementById("igt"),ta=document.getElementById("igm");
- const done=ok=>{b.hidden=true;st.hidden=false;ta.value=m;ta.hidden=ok;t.textContent=ok?"Your order is copied! Just paste it in the chat 🤍":"Copy this message, then paste it in the chat:";if(!ok){ta.focus();ta.select()}};
- const old=()=>{try{ta.value=m;ta.hidden=false;ta.select();ta.setSelectionRange(0,m.length);return document.execCommand("copy")}catch(e){return false}};
- try{navigator.clipboard.writeText(m).then(()=>done(true),()=>done(old()))}catch(e){done(old())}};
 const SITE="https://aetheria-lb.github.io/";/* set to the live site address when built for hosting */
 const slug=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
 const pic=(img,n)=>Array.isArray(img)?`<div class="gal"><div class="track">${img.map((m,i)=>`<img class="ph" src="img/${m}.jpg" alt="${esc(n)}, photo ${i+1}" loading="lazy">`).join("")}</div><span class="cnt">1/${img.length}</span><button class="nx" aria-label="Next photo">›</button></div>`:`<img class="ph" src="img/${img}.jpg" alt="${esc(n)}" loading="lazy">`;
-const item=d=>([img,n,p=d])=>`<div class="spot">${pic(img,n)}<p>${esc(n)}</p>${p?`<p class="p">${esc(p)}</p>`:""}<button class="ord" type="button" data-n="${esc(n)}" data-p="${esc(p)}">Order</button></div>`;
+const CHAINED=/^(new-year|wire-wrapped|necklaces)$/;/* categories worn on a chain */
+const item=(d,ch)=>([img,n,p=d])=>`<div class="spot">${pic(img,n)}<p>${esc(n)}</p>${p?`<p class="p">${esc(p)}</p>`:""}<button class="ord" type="button" data-n="${esc(n)}" data-p="${esc(p)}"${ch?' data-c="1"':""}>Order</button></div>`;
 const spots=o=>Array.from({length:4},()=>`<div class="spot"><div class="ph">Photo</div><p>Piece name</p><p class="p">${o?"$5":"Price"}</p></div>`).join("");
 document.getElementById("nav").innerHTML=cats.map(c=>`<a href="#${c.id}">${esc(c.name)}</a>`).join("");
 document.getElementById("main").innerHTML=cats.map(c=>`<section id="${c.id}" class="${c.offer?"offer":""}"><div class="w" style="display:grid;gap:18px">
 ${c.offer?"<div class=\"ohd\"><div>":"<div>"}<h2>${c.offer?esc(c.name).replace("Offer","<span>Offer</span>"):esc(c.name)}</h2>${c.offer?`<p class="sub">${esc(c.sub)}</p></div><div class="cd" id="cd"></div>`:c.note?`<p class="sub">${esc(c.note)}</p>`:""}</div>
-${c.soon?`<p class="soon">Coming soon</p>`:`<div class="row">${c.items?c.items.map(item(c.price??"$5")).join(""):spots(c.offer)}</div>${(c.parts||[]).map(pt=>`<h3 class="part">${esc(pt.name)}</h3><div class="row">${pt.items.map(item(c.price||"$5")).join("")}</div>`).join("")}${c.more?`<p class="more">${esc(c.more)}</p>`:""}`}</div></section>`).join("");
+${c.soon?`<p class="soon">Coming soon</p>`:`<div class="row">${c.items?c.items.map(item(c.price??"$5",CHAINED.test(c.id))).join(""):spots(c.offer)}</div>${(c.parts||[]).map(pt=>`<h3 class="part">${esc(pt.name)}</h3><div class="row">${pt.items.map(item(c.price||"$5",CHAINED.test(c.id))).join("")}</div>`).join("")}${c.more?`<p class="more">${esc(c.more)}</p>`:""}`}</div></section>`).join("");
 for(const g of document.querySelectorAll(".gal")){const t=g.querySelector(".track"),c=g.querySelector(".cnt"),n=t.children.length,i=()=>Math.round(t.scrollLeft/t.clientWidth);
 t.addEventListener("scroll",()=>{c.textContent=`${i()+1}/${n}`},{passive:true});
 g.querySelector(".nx").addEventListener("click",()=>t.scrollTo({left:((i()+1)%n)*t.clientWidth,behavior:"smooth"}));}
@@ -206,11 +203,8 @@ const cdI=setInterval(tick,1000);tick();
 const sh=document.getElementById("sh"),shut=()=>{sh.hidden=true;document.body.style.overflow=""};
 document.getElementById("main").addEventListener("click",e=>{const b=e.target.closest(".ord");if(!b)return;const n=b.dataset.n,p=b.dataset.p;
  document.getElementById("shn").textContent=n;document.getElementById("shp").textContent=p;document.getElementById("shp").hidden=!p;
- const msg=`Hi Aetheria! I'd like to order: ${n}${p?` (${p})`:""}${SITE?"\n"+SITE+"p/"+slug(n)+".html":""}`;
- document.getElementById("wa").href="https://wa.me/96176914258?text="+encodeURIComponent(msg);
- document.getElementById("igs").hidden=true;document.getElementById("igb").hidden=false;sh.dataset.msg=msg;
+ Order.setup(sh.querySelector(".shb"),{name:n,price:p,chain:b.dataset.c==="1",link:SITE?SITE+"p/"+slug(n)+".html":""});
  sh.hidden=false;document.body.style.overflow="hidden";sh.querySelector(".shx").focus()});
-document.getElementById("igb").addEventListener("click",()=>igCopy(sh.dataset.msg));
 sh.querySelector(".shx").addEventListener("click",shut);sh.addEventListener("click",e=>{if(e.target===sh)shut()});addEventListener("keydown",e=>{if(e.key==="Escape"&&!sh.hidden)shut()});
 lb.addEventListener("click",e=>{if(e.target===lb||e.target===lt)close()});
 addEventListener("keydown",e=>{if(e.key==="Escape"&&!lb.hidden)close()});
