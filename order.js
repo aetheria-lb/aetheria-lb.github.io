@@ -1,6 +1,6 @@
 /* Order box shared by the home page and the piece pages.
-   Order.setup(box, {name, price, chain, link}) fills a box that holds:
-   .o-chains, .o-total, .o-wa (link), .o-igb (button), .o-igs (step), .o-igt, .o-igm (textarea) */
+   Order.setup(box, {name, price, chain, link, colors}) fills a box that holds:
+   .o-colors, .o-chains, .o-total, .o-wa (link), .o-igb (button), .o-igs (step), .o-igt, .o-igm (textarea) */
 window.Order = (() => {
   const CHAINS = [
     ["black", "Adjustable black chain", 0.5],
@@ -22,16 +22,24 @@ window.Order = (() => {
     try { navigator.clipboard.writeText(m).then(() => done(true), () => done(old())) } catch (e) { done(old()) }
   };
 
-  const setup = (box, { name, price, chain, link }) => {
+  const setup = (box, { name, price, chain, link, colors }) => {
     const base = /^\$(\d+(\.\d+)?)/.exec(price || "");
     const list = box.querySelector(".o-chains"), total = box.querySelector(".o-total");
-    let pick = null;
+    let pick = null, color = null;
+    const cl = box.querySelector(".o-colors"), need = box.querySelector(".o-need");
+    colors = colors || [];
+    cl.hidden = !colors.length; need.hidden = true;
+    cl.innerHTML = colors.length ? `<p class="o-h">Choose a color</p><div class="o-cs">` + colors.map(c =>
+      `<label class="o-col"><input type="radio" name="o-color" value="${esc(c.name)}"><img src="${esc(c.img)}" alt=""><span>${esc(c.name)}</span></label>`).join("") + `</div>` : "";
+    cl.onchange = e => { if (!e.target.matches("input")) return; color = e.target.value; need.hidden = true; update() };
+    const blocked = e => { if (colors.length && !color) { e.preventDefault(); need.hidden = false; cl.scrollIntoView({ block: "center", behavior: "smooth" }); return true } return false };
     list.hidden = !chain;
     list.innerHTML = chain ? `<p class="o-h">Add a chain (optional)</p>` + CHAINS.map(([id, label, add]) =>
       `<label class="o-c"><input type="checkbox" value="${id}"><span>${esc(label)}</span><b>+${money(add)}</b></label>`).join("") : "";
     const msg = () => {
       const c = CHAINS.find(x => x[0] === pick), sum = base ? +base[1] + (c ? c[2] : 0) : null;
       const lines = [`Hi Aetheria! I'd like to order: ${name}`];
+      if (colors.length) lines.push(`Color: ${color || "not chosen"}`);
       if (price) lines.push(`Price: ${price}`);
       if (chain) lines.push(`Chain: ${c ? `${c[1]} (+${money(c[2])})` : "no chain"}`);
       if (sum !== null) lines.push(`Total: ${money(sum)} + delivery`);
@@ -50,7 +58,8 @@ window.Order = (() => {
       list.querySelectorAll("input").forEach(i => { if (i !== t) i.checked = false });
       pick = t.checked ? t.value : null; update();
     };
-    box.querySelector(".o-igb").onclick = () => copy(box, msg().text);
+    box.querySelector(".o-wa").onclick = e => { blocked(e) };
+    box.querySelector(".o-igb").onclick = e => { if (!blocked(e)) copy(box, msg().text) };
     update();
   };
   return { setup };

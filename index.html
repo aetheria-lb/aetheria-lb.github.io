@@ -98,7 +98,7 @@ footer{border-top:1px solid var(--line);padding-block:28px;color:var(--muted);fo
 <div class="brand"><h1 class="logo"><img src="img/logo-libra.jpg" alt="Aetheria" width="563" height="704"></h1></div><header><div class="w bar"><nav id="nav"></nav></div></header>
 <div class="w chains"><p>Delivery: $3 in Beirut · $4 outside Beirut</p></div>
 <main id="main"></main>
-<div class="sh" id="sh" hidden><div class="shb" role="dialog" aria-modal="true" aria-labelledby="shn"><button class="shx" type="button" aria-label="Close">×</button><p class="shn" id="shn"></p><p class="shp" id="shp"></p><p class="shd">Delivery: $3 in Beirut · $4 outside Beirut</p><div class="o-chains" hidden></div><p class="o-total" hidden></p><a class="ob o-wa" target="_blank" rel="noopener">Order on WhatsApp</a><button class="ob o-igb" type="button">Order on Instagram</button><div class="o-igs" hidden><p class="o-igt"></p><textarea class="o-igm" readonly rows="5" hidden></textarea><a class="ob" href="https://ig.me/m/aetheria_i0" target="_blank" rel="noopener">Open Instagram</a></div><p class="shd">WhatsApp +961 76 914 258 · Instagram @aetheria_i0</p></div></div>
+<div class="sh" id="sh" hidden><div class="shb" role="dialog" aria-modal="true" aria-labelledby="shn"><button class="shx" type="button" aria-label="Close">×</button><p class="shn" id="shn"></p><p class="shp" id="shp"></p><p class="shd">Delivery: $3 in Beirut · $4 outside Beirut</p><div class="o-colors" hidden></div><div class="o-chains" hidden></div><p class="o-total" hidden></p><p class="o-need" hidden>Please choose a color first.</p><a class="ob o-wa" target="_blank" rel="noopener">Order on WhatsApp</a><button class="ob o-igb" type="button">Order on Instagram</button><div class="o-igs" hidden><p class="o-igt"></p><textarea class="o-igm" readonly rows="5" hidden></textarea><a class="ob" href="https://ig.me/m/aetheria_i0" target="_blank" rel="noopener">Open Instagram</a></div><p class="shd">WhatsApp +961 76 914 258 · Instagram @aetheria_i0</p></div></div>
 <footer><div class="w">Aetheria · Handmade crystal &amp; accessories · Delivery all over Lebanon · Whish / COD</div></footer>
 <script src="order.js"></script>
 <script>
@@ -113,7 +113,7 @@ const cats=[
   ["wire5","Copper Storm","$8"],["wire6","Sage Wave","$8"],["wire7","Triple Spheres","$8"]]},
  {id:"necklaces",name:"Necklaces",price:"Price soon",items:[
   ["neck4","Blue Blossom Point","$8"],["neck2","Turquoise Lace","$8"],["neck3","Starry Night Point","$5"],["neck5","Pearl Bloom","$6"],["neck6","Fire Disc","$8"],
-  ["neck9","Smoky Ring","$7"],["neck10","Pearl Shell","$8"],["neck11","Tree of Life Pendant","$10 · orange or rainbow"],[["neck13a","neck13b","neck13c","neck13d"],"Polished Stone Pendant","$5 · choice of stone"]],
+  [["donut","donut-blue","donut-green","donut-black"],"Donut Necklace","$7 · blue, green or black",["Blue","Green","Black"]],["neck10","Pearl Shell","$8"],["neck11","Tree of Life Pendant","$10 · orange or rainbow"],[["neck13a","neck13b","neck13c","neck13d"],"Polished Stone Pendant","$5 · choice of stone"]],
   parts:[{name:"Simple Wire",items:[["neck7","Pearl Star","$7"],["neck8","Golden Orbit","$6"],["neck12","Tiger Eye Orbit","$8"]]}]},
  {id:"cuffs",name:"Cuffs & Bracelets",items:[["cuff1","Spiral Arm Cuff","$5 · silver or gold"],["cuff2","Silver Bloom Arm Cuff","$10"]]},
  {id:"bag-charms",name:"Bag Charms & Keychains",items:[["bag1","Heart Halves Keychains","$5 · set of 2"],[["bag2a","bag2b"],"Pearl Flower Charm","$7"],[["bag4a","bag4b"],"Crystal Stone Keychain","$5 · choice of stone"],["bag3","Night Stone Keychain","$8"]]},
@@ -129,7 +129,7 @@ const slug=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
 const pic=(img,n)=>Array.isArray(img)?`<div class="gal"><div class="track">${img.map((m,i)=>`<img class="ph" src="img/${m}.jpg" alt="${esc(n)}, photo ${i+1}" loading="lazy">`).join("")}</div><span class="cnt">1/${img.length}</span><button class="nx" aria-label="Next photo">›</button></div>`:`<img class="ph" src="img/${img}.jpg" alt="${esc(n)}" loading="lazy">`;
 const CHAINED=/^(new-year|wire-wrapped|necklaces)$/;/* categories worn on a chain */
-const item=(d,ch)=>([img,n,p=d])=>`<div class="spot">${pic(img,n)}<p>${esc(n)}</p>${p?`<p class="p">${esc(p)}</p>`:""}<button class="ord" type="button" data-n="${esc(n)}" data-p="${esc(p)}"${ch?' data-c="1"':""}>Order</button></div>`;
+const item=(d,ch)=>([img,n,p=d,cols])=>`<div class="spot">${pic(img,n)}<p>${esc(n)}</p>${p?`<p class="p">${esc(p)}</p>`:""}<button class="ord" type="button" data-n="${esc(n)}" data-p="${esc(p)}"${ch?' data-c="1"':""}${cols?` data-colors="${esc(cols.map((c,i)=>c+"|img/"+img[i+1]+".jpg").join(","))}"`:""}>Order</button></div>`;
 const spots=o=>Array.from({length:4},()=>`<div class="spot"><div class="ph">Photo</div><p>Piece name</p><p class="p">${o?"$5":"Price"}</p></div>`).join("");
 document.getElementById("nav").innerHTML=cats.map(c=>`<a href="#${c.id}">${esc(c.name)}</a>`).join("");
 document.getElementById("main").innerHTML=cats.map(c=>`<section id="${c.id}" class="${c.offer?"offer":""}"><div class="w" style="display:grid;gap:18px">
@@ -203,7 +203,7 @@ const cdI=setInterval(tick,1000);tick();
 const sh=document.getElementById("sh"),shut=()=>{sh.hidden=true;document.body.style.overflow=""};
 document.getElementById("main").addEventListener("click",e=>{const b=e.target.closest(".ord");if(!b)return;const n=b.dataset.n,p=b.dataset.p;
  document.getElementById("shn").textContent=n;document.getElementById("shp").textContent=p;document.getElementById("shp").hidden=!p;
- Order.setup(sh.querySelector(".shb"),{name:n,price:p,chain:b.dataset.c==="1",link:SITE?SITE+"p/"+slug(n)+".html":""});
+ Order.setup(sh.querySelector(".shb"),{name:n,price:p,chain:b.dataset.c==="1",colors:(b.dataset.colors||"").split(",").filter(Boolean).map(x=>{const[name,img]=x.split("|");return{name,img}}),link:SITE?SITE+"p/"+slug(n)+".html":""});
  sh.hidden=false;document.body.style.overflow="hidden";sh.querySelector(".shx").focus()});
 sh.querySelector(".shx").addEventListener("click",shut);sh.addEventListener("click",e=>{if(e.target===sh)shut()});addEventListener("keydown",e=>{if(e.key==="Escape"&&!sh.hidden)shut()});
 lb.addEventListener("click",e=>{if(e.target===lb||e.target===lt)close()});
