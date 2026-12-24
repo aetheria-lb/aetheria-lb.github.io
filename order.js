@@ -33,15 +33,16 @@ window.Order = (() => {
       `<label class="o-col"><input type="radio" name="o-color" value="${esc(c.name)}"><img src="${esc(c.img)}" alt=""><span>${esc(c.name)}</span></label>`).join("") + `</div>` : "";
     cl.onchange = e => { if (!e.target.matches("input")) return; color = e.target.value; need.hidden = true; update() };
     const blocked = e => { if (colors.length && !color) { e.preventDefault(); need.hidden = false; cl.scrollIntoView({ block: "center", behavior: "smooth" }); return true } return false };
-    list.hidden = !chain;
-    list.innerHTML = chain ? `<p class="o-h">Add a chain (optional)</p>` + CHAINS.map(([id, label, add]) =>
+    list.hidden = chain !== true;
+    list.innerHTML = chain === true ? `<p class="o-h">Add a chain (optional)</p>` + CHAINS.map(([id, label, add]) =>
       `<label class="o-c"><input type="checkbox" value="${id}"><span>${esc(label)}</span><b>+${money(add)}</b></label>`).join("") : "";
     const msg = () => {
       const c = CHAINS.find(x => x[0] === pick), sum = base ? +base[1] + (c ? c[2] : 0) : null;
       const lines = [`Hi Aetheria! I'd like to order: ${name}`];
       if (colors.length) lines.push(`Color: ${color || "not chosen"}`);
       if (price) lines.push(`Price: ${price}`);
-      if (chain) lines.push(`Chain: ${c ? `${c[1]} (+${money(c[2])})` : "no chain"}`);
+      if (chain === "included") lines.push("Chain: included");
+      else if (chain) lines.push(`Chain: ${c ? `${c[1]} (+${money(c[2])})` : "no chain"}`);
       if (sum !== null) lines.push(`Total: ${money(sum)} + delivery`);
       if (link) lines.push(link);
       return { text: lines.join("\n"), sum };
