@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aetheria</title>
+<meta name="description" content="Handmade crystal and wire jewelry from Lebanon. Order on WhatsApp or Instagram.">
+<meta property="og:title" content="Aetheria">
+<meta property="og:description" content="Handmade crystal and wire jewelry from Lebanon.">
+<meta property="og:image" content="https://aetheria-lb.github.io/img/rose.jpg">
+<meta property="og:url" content="https://aetheria-lb.github.io/">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500&display=swap">
+<style>
+:root{color-scheme:light;
+--bg:light-dark(#ffffff,#ffffff);--card:light-dark(#faf7f2,#faf7f2);--ink:light-dark(#2a211b,#f1e8dc);--muted:light-dark(#7a6a5c,#b7a795);--line:light-dark(#e2d6c6,#3d342b);
+--offer:light-dark(#7a2e22,#3a1712);--offer-ink:#fbeee2;--gold:light-dark(#b0832f,#e0b765)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Jost,system-ui,sans-serif;overflow-x:clip;position:relative}
+html{scroll-padding-top:72px}
+.w{max-width:1240px;margin:0 auto;padding-inline:16px}
+.chains{padding-block:18px;color:var(--muted);font-size:15px;line-height:1.6}.chains p{margin:0}
+header{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2}
+.bar{display:flex;align-items:center;gap:20px;padding-block:14px;flex-wrap:wrap}
+.logo{font:600 28px/1 "Cormorant Garamond",Georgia,serif;letter-spacing:.12em;margin:0}
+nav{display:flex;gap:18px;overflow-x:auto;flex:1}nav a:first-child{margin-left:auto}
+nav a{flex:none;color:var(--muted);text-decoration:none;white-space:nowrap;font-size:15px;padding-block:8px}
+@media(max-width:900px){nav a:first-child{margin-left:0}nav{flex-basis:100%;justify-content:flex-start;gap:20px;padding-bottom:2px}.bar{gap:6px}}
+nav a:hover,nav a:focus-visible{color:var(--ink)}
+h2{font:600 clamp(32px,5vw,46px)/1.05 "Cormorant Garamond",Georgia,serif;margin:0}
+.sub{margin:0;white-space:pre-line;color:var(--muted)}
+.offer{background:var(--offer);color:var(--offer-ink);padding-block:48px}
+.offer .sub{color:var(--offer-ink);opacity:.85}
+.offer h2 span{color:var(--gold)}
+.offer{overflow:clip!important;z-index:1;padding-bottom:70px!important}
+.balls{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:4}
+.wipe{position:absolute;left:0;right:0;bottom:32px;margin:0;text-align:center;font-size:12px;letter-spacing:.06em;color:rgba(255,255,255,.85);z-index:3;pointer-events:none}
+.cap{position:absolute;left:0;bottom:-2px;width:100%;height:46px;z-index:3;touch-action:none;-webkit-user-select:none;user-select:none;cursor:grab}
+.dots{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.part{font:600 26px/1.1 "Cormorant Garamond",Georgia,serif;margin:14px 0 0}
+.lb{position:fixed;inset:0;z-index:50;background:#16120f;display:grid;grid-template-rows:auto 1fr auto;padding:max(12px,env(safe-area-inset-top)) 0 max(16px,env(safe-area-inset-bottom))}
+.lb[hidden]{display:none}
+.lb .x{justify-self:end;margin-right:12px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:26px;cursor:pointer}
+.lb .lt{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.lb .lt::-webkit-scrollbar{display:none}
+.lb .lt img{flex:0 0 100%;width:100%;height:100%;object-fit:contain;scroll-snap-align:center}
+.lb .cap2{color:#fff;text-align:center;font-size:15px;padding-top:10px}
+.spot img.ph{cursor:zoom-in}
+.offer>.w{position:relative;z-index:2}
+.ohd{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.ohd>div:first-child{flex:1 1 220px}
+.cd{display:flex;gap:8px;align-items:center;color:#fff}.cd:empty{display:none}
+.cd span{display:grid;place-items:center;min-width:52px;padding:6px 4px;border:1px solid rgba(255,255,255,.35);border-radius:10px;font-size:22px;line-height:1.1;font-variant-numeric:tabular-nums}
+.cd small{font-size:11px;opacity:.8}.cd p{margin:0;font-size:13px;opacity:.85;flex-basis:100%}
+section{display:grid;gap:18px;padding-block:44px}
+section+section:not(.offer){border-top:1px solid var(--line)}
+.row{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 48px)/4);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+@media(max-width:700px){.row{grid-auto-columns:calc((100% - 16px)/2)}}
+section:not(.offer) .row{grid-auto-flow:row;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible;scroll-snap-type:none;row-gap:24px}
+@media(max-width:700px){section:not(.offer) .row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.spot{scroll-snap-align:start;display:grid;gap:6px}
+.ph{aspect-ratio:4/5;border:1.5px dashed var(--line);border-radius:6px;display:grid;place-items:center;color:var(--muted);font-size:14px;background:var(--card)}
+.offer .ph{border-color:rgba(251,238,226,.35);background:rgba(255,255,255,.06);color:var(--offer-ink)}
+.spot img.ph{width:100%;object-fit:cover;border:0;display:block}
+.soon{margin:0;padding:40px 16px;text-align:center;border:1.5px dashed var(--line);border-radius:6px;background:var(--card);color:var(--muted);font:italic 600 26px/1.2 "Cormorant Garamond",Georgia,serif}
+.more{margin:0;text-align:center;font:italic 600 24px/1.2 "Cormorant Garamond",Georgia,serif;color:var(--muted)}
+.gal{position:relative}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:6px;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.track img{flex:0 0 100%;scroll-snap-align:start;border-radius:0}
+.cnt{position:absolute;top:8px;right:8px;background:rgba(0,0,0,.55);color:#fff;font-size:12px;padding:2px 8px;border-radius:999px}
+.nx{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.85);color:#2a211b;font-size:22px;line-height:1;cursor:pointer}
+.nx:focus-visible{outline:2px solid var(--ink)}
+.ord{justify-self:start;margin-top:2px;font:inherit;font-size:14px;padding:7px 16px;min-height:36px;border-radius:99px;border:1px solid currentColor;background:none;color:var(--ink,#1a1512);cursor:pointer}
+.offer .ord{color:#fff}
+.sh{position:fixed;inset:0;z-index:60;background:rgba(20,15,12,.45);display:grid;align-items:end;justify-items:center}.sh[hidden]{display:none}
+.shb{position:relative;width:min(480px,100%);background:#fff;color:#1a1512;border-radius:18px 18px 0 0;padding:22px 20px max(20px,env(safe-area-inset-bottom));display:grid;gap:10px}
+.shb p{margin:0}.shn{font:600 24px/1.15 "Cormorant Garamond",Georgia,serif;padding-right:36px}.shp{color:#6b5f55}.shd{font-size:13px;color:#6b5f55}
+.shx{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;background:none;font-size:28px;line-height:1;color:#1a1512;cursor:pointer}
+button.ob{width:100%;border:0;font:inherit;font-weight:500;cursor:pointer}.ob[hidden]{display:none}.igs{display:grid;gap:8px}.igs[hidden]{display:none}.igt{text-align:center;font-weight:500}#igm{width:100%;font:inherit;font-size:16px;padding:8px;border:1px solid #d9cfc4;border-radius:10px;resize:none}
+.ob{display:block;text-align:center;padding:13px;border-radius:12px;text-decoration:none;font-weight:500;color:#fff}.wa{background:#1f8f4e}.ig{background:#1a1512}
+.spot p{margin:0;font-size:15px}.spot .p{color:var(--muted)}
+.offer .spot .p{color:var(--gold);opacity:1}
+.stars{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.stars svg{position:absolute;overflow:visible}
+.tw{animation:tw 4s ease-in-out infinite}
+@keyframes tw{50%{opacity:.35}}
+main,footer{position:relative;z-index:1}
+section:not(.offer){background:transparent}
+.offer{position:relative;overflow:hidden}
+footer{border-top:1px solid var(--line);padding-block:28px;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<div class="stars" id="stars" aria-hidden="true"></div>
+<header><div class="w bar"><p class="logo">AETHERIA</p><nav id="nav"></nav></div></header>
+<div class="w chains"><p>+$0.5 adjustable black chain</p><p>+$1.5 stainless steel chain (silver-gold)</p><p>Delivery: $3 in Beirut · $4 outside Beirut</p></div>
+<main id="main"></main>
+<div class="sh" id="sh" hidden><div class="shb" role="dialog" aria-modal="true" aria-labelledby="shn"><button class="shx" type="button" aria-label="Close">×</button><p class="shn" id="shn"></p><p class="shp" id="shp"></p><p class="shd">Delivery: $3 in Beirut · $4 outside Beirut</p><a class="ob wa" id="wa" target="_blank" rel="noopener">Order on WhatsApp</a><button class="ob ig" id="igb" type="button">Order on Instagram</button><div class="igs" id="igs" hidden><p class="igt" id="igt"></p><textarea id="igm" readonly rows="3" hidden></textarea><a class="ob ig" href="https://ig.me/m/aetheria_i0" target="_blank" rel="noopener">Open Instagram</a></div><p class="shd">WhatsApp +961 76 914 258 · Instagram @aetheria_i0</p></div></div>
+<footer><div class="w">Aetheria · Handmade crystal &amp; accessories · Delivery all over Lebanon · Whish / COD</div></footer>
+<script>
+{
+const CHAIN="+$0.5 adjustable black chain\n+$1.5 stainless steel chain (silver-gold)";
+const cats=[
+ {id:"new-year",name:"New Year's Offer",sub:"$5 each piece",offer:true,items:[
+  ["rose","Rose Agate"],["ember","Ember Agate"],["dusk","Dusk Agate"],["heart","Red Heart Agate"],["sea-green","Sea Glass Agate"],
+  ["lilac","Lilac Stone"],["honey","Honey Agate"],["sand","Sand Agate"],["milk","Milk Agate"]]},
+ {id:"wire-wrapped",name:"Wire Wrapped Crystals & Stones",price:"Price soon",items:[
+  ["wire1","Amber Swirl","$8"],["wire2","Moon Glow Star","$12"],["wire3","Night Stone","$10"],["wire4","White Spiral","$8"],
+  ["wire5","Copper Storm","$8"],["wire6","Sage Wave","$8"],["wire7","Triple Spheres","$8"]]},
+ {id:"necklaces",name:"Necklaces",price:"Price soon",items:[
+  ["neck4","Blue Blossom Point","$8"],["neck2","Turquoise Lace","$8"],["neck3","Starry Night Point","$5"],["neck5","Pearl Bloom","$6"],["neck6","Fire Disc","$8"],
+  ["neck9","Smoky Ring","$7"],["neck10","Pearl Shell","$8"],["neck11","Tree of Life Pendant","$10 · orange or rainbow"],[["neck13a","neck13b","neck13c","neck13d"],"Polished Stone Pendant","$5 · choice of stone"]],
+  parts:[{name:"Simple Wire",items:[["neck7","Pearl Star","$7"],["neck8","Golden Orbit","$6"],["neck12","Tiger Eye Orbit","$8"]]}]},
+ {id:"cuffs",name:"Cuffs & Bracelets",items:[["cuff1","Spiral Arm Cuff","$5 · silver or gold"],["cuff2","Silver Bloom Arm Cuff","$10"]]},
+ {id:"bag-charms",name:"Bag Charms & Keychains",items:[["bag1","Heart Halves Keychains","$5 · set of 2"],[["bag2a","bag2b"],"Pearl Flower Charm","$7"],[["bag4a","bag4b"],"Crystal Stone Keychain","$5 · choice of stone"],["bag3","Night Stone Keychain","$8"]]},
+ {id:"trees",name:"Crystal Trees",price:"Price soon",more:"More coming soon!",items:[
+  ["tree1","Snow Blossom Tree","$8"],["tree2","Rosewood Tree","$8"],["tree3","Lavender Tree","$6"],["tree4","Golden Eye Tree","$6"],[["tree5a","tree5b"],"Midnight Coral Tree","$10"]]},
+ {id:"bookmarks",name:"Bookmarks",items:[
+  [["bm1a","bm1b"],"Bead Wave Bookmark","$3 · red, green or blue"],[["bm2a","bm2b","bm2c"],"Golden Blossom Bookmark","$5"],[["bm3b","bm3a"],"Crystal Spiral Bookmark","$5"]]},
+ {id:"custom",name:"Custom Orders",price:"",items:[[["cus1a","cus1b","cus1c"],"Lilac Pearl Star Necklace"],["cus2","Golden Shell Pendant"],["cus3","White Moon Spiral"]]}
+];
+cats.sort((a,b)=>!!b.items-!!a.items);
+const igCopy=m=>{const b=document.getElementById("igb"),st=document.getElementById("igs"),t=document.getElementById("igt"),ta=document.getElementById("igm");
+ const done=ok=>{b.hidden=true;st.hidden=false;ta.value=m;ta.hidden=ok;t.textContent=ok?"Your order is copied! Just paste it in the chat 🤍":"Copy this message, then paste it in the chat:";if(!ok){ta.focus();ta.select()}};
+ const old=()=>{try{ta.value=m;ta.hidden=false;ta.select();ta.setSelectionRange(0,m.length);return document.execCommand("copy")}catch(e){return false}};
+ try{navigator.clipboard.writeText(m).then(()=>done(true),()=>done(old()))}catch(e){done(old())}};
+const SITE="https://aetheria-lb.github.io/";/* set to the live site address when built for hosting */
+const slug=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const pic=(img,n)=>Array.isArray(img)?`<div class="gal"><div class="track">${img.map((m,i)=>`<img class="ph" src="img/${m}.jpg" alt="${esc(n)}, photo ${i+1}" loading="lazy">`).join("")}</div><span class="cnt">1/${img.length}</span><button class="nx" aria-label="Next photo">›</button></div>`:`<img class="ph" src="img/${img}.jpg" alt="${esc(n)}" loading="lazy">`;
+const item=d=>([img,n,p=d])=>`<div class="spot">${pic(img,n)}<p>${esc(n)}</p>${p?`<p class="p">${esc(p)}</p>`:""}<button class="ord" type="button" data-n="${esc(n)}" data-p="${esc(p)}">Order</button></div>`;
+const spots=o=>Array.from({length:4},()=>`<div class="spot"><div class="ph">Photo</div><p>Piece name</p><p class="p">${o?"$5":"Price"}</p></div>`).join("");
+document.getElementById("nav").innerHTML=cats.map(c=>`<a href="#${c.id}">${esc(c.name)}</a>`).join("");
+document.getElementById("main").innerHTML=cats.map(c=>`<section id="${c.id}" class="${c.offer?"offer":""}"><div class="w" style="display:grid;gap:18px">
+${c.offer?"<div class=\"ohd\"><div>":"<div>"}<h2>${c.offer?esc(c.name).replace("Offer","<span>Offer</span>"):esc(c.name)}</h2>${c.offer?`<p class="sub">${esc(c.sub)}</p></div><div class="cd" id="cd"></div>`:c.note?`<p class="sub">${esc(c.note)}</p>`:""}</div>
+${c.soon?`<p class="soon">Coming soon</p>`:`<div class="row">${c.items?c.items.map(item(c.price??"$5")).join(""):spots(c.offer)}</div>${(c.parts||[]).map(pt=>`<h3 class="part">${esc(pt.name)}</h3><div class="row">${pt.items.map(item(c.price||"$5")).join("")}</div>`).join("")}${c.more?`<p class="more">${esc(c.more)}</p>`:""}`}</div></section>`).join("");
+for(const g of document.querySelectorAll(".gal")){const t=g.querySelector(".track"),c=g.querySelector(".cnt"),n=t.children.length,i=()=>Math.round(t.scrollLeft/t.clientWidth);
+t.addEventListener("scroll",()=>{c.textContent=`${i()+1}/${n}`},{passive:true});
+g.querySelector(".nx").addEventListener("click",()=>t.scrollTo({left:((i()+1)%n)*t.clientWidth,behavior:"smooth"}));}
+
+/* Snow drift along the bottom of the offer: a finger pushes it aside, it piles up at the edges and flicks off snowballs, then slowly settles back */
+const off=document.getElementById("new-year");
+const cv=document.createElement("canvas");cv.className="cap";cv.setAttribute("aria-hidden","true");off.appendChild(cv);const wh=document.createElement("p");wh.className="wipe";wh.textContent="wipe the snow!";off.appendChild(wh);
+const bl=document.createElement("canvas");bl.className="balls";bl.setAttribute("aria-hidden","true");off.appendChild(bl);
+const x=cv.getContext("2d"),bx=bl.getContext("2d");const CH=46,STEP=3,BASE=18;
+let W=0,cols=[],rest=[],balls=[],raf=0,lastX=null,touchT=0;
+const setup=()=>{const r=off.getBoundingClientRect(),d=devicePixelRatio||1;W=r.width;cv.width=W*d;cv.height=CH*d;x.setTransform(d,0,0,d,0,0);
+ bl.width=W*d;bl.height=r.height*d;bx.setTransform(d,0,0,d,0,0);
+ const n=Math.ceil(W/STEP)+1;rest=Array.from({length:n},(_,i)=>BASE+Math.sin(i*.09)*4+Math.sin(i*.23+1)*2.5);cols=rest.slice();draw()};
+const draw=()=>{x.clearRect(0,0,W,CH);x.beginPath();x.moveTo(0,CH);
+ for(let i=0;i<cols.length;i++){const px=i*STEP,py=CH-cols[i];if(i==0)x.lineTo(px,py);else{const qx=(i-.5)*STEP,qy=CH-(cols[i-1]+cols[i])/2;x.quadraticCurveTo((i-1)*STEP,CH-cols[i-1],qx,qy)}}
+ x.lineTo(W,CH-cols[cols.length-1]);x.lineTo(W,CH);x.closePath();
+ const g=x.createLinearGradient(0,CH-34,0,CH);g.addColorStop(0,"#ffffff");g.addColorStop(1,"#e2e8ee");x.fillStyle=g;x.fill();
+};
+const settle=()=>{let moving=false;const max=2.2;
+ for(let k=0;k<2;k++)for(let i=0;i<cols.length-1;i++){const d=cols[i]-cols[i+1];if(Math.abs(d)>max){const m=(Math.abs(d)-max)/2*Math.sign(d);cols[i]-=m;cols[i+1]+=m;moving=true}}
+ if(Date.now()-touchT>1500)for(let i=0;i<cols.length;i++){const d=rest[i]-cols[i];if(Math.abs(d)>.05){cols[i]+=d*.015;moving=true}}
+ return moving};
+const anim=()=>{const H=off.offsetHeight,moving=settle();draw();bx.clearRect(0,0,W,H);
+ for(const b of balls){b.vy+=.32;b.x+=b.vx;b.y+=b.vy;b.vx*=.985;bx.fillStyle=`rgba(255,255,255,${Math.min(1,b.l/20)})`;bx.beginPath();bx.arc(b.x,b.y,b.r,0,7);bx.fill();b.l--}
+ balls=balls.filter(b=>b.l>0&&b.y<H+8);raf=(balls.length||moving||Date.now()-touchT<1600)?requestAnimationFrame(anim):0};
+const kick=()=>{if(!raf)raf=requestAnimationFrame(anim)};
+const push=e=>{const r=cv.getBoundingClientRect(),px=e.clientX-r.left,dir=lastX==null?0:Math.sign(px-lastX),R=16,c=Math.round(px/STEP),w=Math.round(R/STEP);
+ let moved=0;for(let i=c-w;i<=c+w;i++){if(i<0||i>=cols.length)continue;const t=1-Math.abs(i-c)/(w+1),keep=cols[i]*(1-t)*.15,take=cols[i]-keep;if(take>0){moved+=take;cols[i]=keep}}
+ // pile it up ahead of the finger (or on both sides when tapping)
+ const sides=dir?[dir]:[-1,1];for(const sd of sides){for(let k=1;k<=4;k++){const j=c+sd*(w+k);if(j>=0&&j<cols.length)cols[j]=Math.min(cols[j]+moved*.12/sides.length*(1.2-k*.2),40)}}
+ const yTop=off.offsetHeight-CH;const nb=Math.min(3,Math.round(moved/22));
+ for(let k=0;k<nb;k++)balls.push({x:px+(Math.random()-.5)*R,y:yTop+CH-BASE-6,vx:dir*(1.5+Math.random()*3)+(Math.random()-.5)*3,vy:-3.5-Math.random()*5,r:1.6+Math.random()*2.6,l:70+Math.random()*30});
+ lastX=px;touchT=Date.now();kick()};
+setup();new ResizeObserver(()=>{if(Math.abs(off.getBoundingClientRect().width-W)>2)setup()}).observe(off);
+cv.addEventListener("pointerdown",e=>{lastX=null;try{cv.setPointerCapture(e.pointerId)}catch(_){}push(e)});
+cv.addEventListener("pointermove",e=>{if(e.pointerType!=="mouse"||e.buttons)push(e)});
+cv.addEventListener("pointerup",()=>lastX=null);cv.addEventListener("pointercancel",()=>lastX=null);
+for(const ev of["touchstart","touchmove"])cv.addEventListener(ev,e=>e.preventDefault(),{passive:false});
+/* Offer pieces slide slowly on their own, pause when touched */
+const row=off.querySelector(".row");let hold=0;const stop=()=>hold=Date.now()+7000;
+for(const e of["pointerdown","wheel","touchstart","focusin"])row.addEventListener(e,stop,{passive:true});
+setInterval(()=>{if(Date.now()<hold||document.hidden)return;const c=row.firstElementChild;if(!c)return;const step=c.offsetWidth+16;
+ row.scrollTo({left:row.scrollLeft+step>row.scrollWidth-row.clientWidth+4?0:row.scrollLeft+step,behavior:"smooth"})},2200);
+/* Snow dots falling slowly behind the offer */
+const dt=document.createElement("canvas");dt.className="dots";dt.setAttribute("aria-hidden","true");off.prepend(dt);
+const dx=dt.getContext("2d");let DW=0,DH=0,fl=[],dRaf=0,dVis=true;
+const dSize=()=>{const r=off.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);DW=r.width;DH=r.height;dt.width=DW*d;dt.height=DH*d;dx.setTransform(d,0,0,d,0,0);
+ fl=Array.from({length:Math.round(DW/12)},()=>({x:Math.random()*DW,y:Math.random()*DH,r:.8+Math.random()*1.6,v:.25+Math.random()*.45,w:Math.random()*6}))};
+const dTick=()=>{dx.clearRect(0,0,DW,DH);dx.fillStyle="rgba(255,255,255,.6)";
+ for(const f of fl){f.y+=f.v;f.w+=.015;f.x+=Math.sin(f.w)*.25;if(f.y>DH){f.y=-3;f.x=Math.random()*DW}dx.beginPath();dx.arc(f.x,f.y,f.r,0,7);dx.fill()}
+ dRaf=dVis?requestAnimationFrame(dTick):0};
+dSize();new ResizeObserver(()=>{const r=off.getBoundingClientRect();if(Math.abs(r.width-DW)>2||Math.abs(r.height-DH)>2)dSize()}).observe(off);
+new IntersectionObserver(es=>{dVis=es[0].isIntersecting;if(dVis&&!dRaf)dRaf=requestAnimationFrame(dTick)}).observe(off);
+/* Tap a picture to see it big */
+const lb=document.createElement("div");lb.className="lb";lb.hidden=true;lb.setAttribute("role","dialog");lb.setAttribute("aria-modal","true");
+lb.innerHTML='<button class="x" type="button" aria-label="Close">×</button><div class="lt"></div><p class="cap2"></p>';document.body.appendChild(lb);
+const lt=lb.querySelector(".lt"),lc=lb.querySelector(".cap2");
+const close=()=>{lb.hidden=true;document.body.style.overflow=""};
+lb.querySelector(".x").addEventListener("click",close);
+/* Countdown to the end of 31 December, Beirut time */
+const cd=document.getElementById("cd"),END=Date.parse("2027-01-01T00:00:00+02:00");
+const tick=()=>{if(!cd)return;const left=END-Date.now();if(left<=0){cd.innerHTML="";clearInterval(cdI);return}
+ const t=Math.floor(left/1000),v=[[Math.floor(t/86400),"days"],[Math.floor(t/3600)%24,"hours"],[Math.floor(t/60)%60,"min"],[t%60,"sec"]];
+ cd.innerHTML=`<p>Offer ends in</p>`+v.map(([n,l])=>`<span>${String(n).padStart(2,"0")}<small>${l}</small></span>`).join("")};
+const cdI=setInterval(tick,1000);tick();
+const sh=document.getElementById("sh"),shut=()=>{sh.hidden=true;document.body.style.overflow=""};
+document.getElementById("main").addEventListener("click",e=>{const b=e.target.closest(".ord");if(!b)return;const n=b.dataset.n,p=b.dataset.p;
+ document.getElementById("shn").textContent=n;document.getElementById("shp").textContent=p;document.getElementById("shp").hidden=!p;
+ const msg=`Hi Aetheria! I'd like to order: ${n}${p?` (${p})`:""}${SITE?"\n"+SITE+"p/"+slug(n)+".html":""}`;
+ document.getElementById("wa").href="https://wa.me/96176914258?text="+encodeURIComponent(msg);
+ document.getElementById("igs").hidden=true;document.getElementById("igb").hidden=false;sh.dataset.msg=msg;
+ sh.hidden=false;document.body.style.overflow="hidden";sh.querySelector(".shx").focus()});
+document.getElementById("igb").addEventListener("click",()=>igCopy(sh.dataset.msg));
+sh.querySelector(".shx").addEventListener("click",shut);sh.addEventListener("click",e=>{if(e.target===sh)shut()});addEventListener("keydown",e=>{if(e.key==="Escape"&&!sh.hidden)shut()});
+lb.addEventListener("click",e=>{if(e.target===lb||e.target===lt)close()});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&!lb.hidden)close()});
+document.getElementById("main").addEventListener("click",e=>{const im=e.target.closest("img.ph");if(!im)return;const sp=im.closest(".spot"),imgs=[...sp.querySelectorAll("img.ph")],i=imgs.indexOf(im);
+ lt.innerHTML=imgs.map(m=>`<img src="${m.getAttribute("src")}" alt="${m.alt.replace(/"/g,"&quot;")}">`).join("");
+ lc.textContent=sp.querySelector("p").textContent+" · "+sp.querySelector(".p").textContent+(imgs.length>1?" · swipe for more photos":"");
+ lb.hidden=false;document.body.style.overflow="hidden";requestAnimationFrame(()=>lt.scrollLeft=i*lt.clientWidth);lb.querySelector(".x").focus()});
+/* Stars like the drawing: thin four-point stars with long rays, some with dotted trails */
+const star=(s,y=1.5)=>`M0,${-s*y} C${s*.05},${-s*.22} ${s*.22},${-s*.05} ${s},0 C${s*.22},${s*.05} ${s*.05},${s*.22} 0,${s*y} C${-s*.05},${s*.22} ${-s*.22},${s*.05} ${-s},0 C${-s*.22},${-s*.05} ${-s*.05},${-s*.22} 0,${-s*y}Z`;
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const placeStars=(Wd,H,busy,band,col)=>{let h="";
+ for(let y0=40;y0<H-60;y0+=band){for(let t=0;t<40;t++){const isBig=rnd()<.22,sz=isBig?10+rnd()*14:3+rnd()*6,px=sz+4+rnd()*(Wd-2*sz-8),py=y0+rnd()*band,hasT=rnd()<.3,pad=8;
+  const box=[px-sz-pad,py-sz*1.5-pad,px+sz+pad,py+sz*1.5+(hasT?70:0)+pad];
+  if(box[3]>H||busy.some(r=>box[0]<r[2]&&box[2]>r[0]&&box[1]<r[3]&&box[3]>r[1]))continue;
+  let trail="";if(hasT){const k=5+Math.floor(rnd()*5),dir=px<Wd/2?1:-1;for(let j=1;j<=k;j++)trail+=`<circle cx="${(dir*j*4*Math.sin(j/3)).toFixed(1)}" cy="${(j*7+sz*1.5).toFixed(1)}" r="${(1.2-j*.08).toFixed(2)}" fill="${col}"/>`}
+  h+=`<svg style="left:${px.toFixed(0)}px;top:${py.toFixed(0)}px" width="1" height="1"><g><path d="${star(sz)}" fill="${col}"/>${trail}</g></svg>`;break}}
+ return h};
+const drawStars=()=>{const L=document.getElementById("stars"),H=document.documentElement.scrollHeight,Wd=document.documentElement.clientWidth,sy=scrollY;seed=7;
+ const busy=[...document.querySelectorAll("header,.chains,.offer,.cd,h2,.part,.sub,.spot img,.gal,.spot p,.ord,.soon,.more,footer div,.cnt,.nx")].map(e=>{const r=e.getBoundingClientRect();return[r.left,r.top+sy,r.right,r.bottom+sy]});
+ L.innerHTML=placeStars(Wd,H,busy,Wd<700?95:90,"#1a1512")};
+addEventListener("load",drawStars);drawStars();document.fonts?.ready.then(drawStars);let lastH=0;new ResizeObserver(()=>{const h=document.getElementById("main").offsetHeight;if(Math.abs(h-lastH)>4){lastH=h;drawStars()}}).observe(document.getElementById("main"));let rw=innerWidth;addEventListener("resize",()=>{if(innerWidth!==rw){rw=innerWidth;drawStars()}});
+}
+</script>
+</body>
+</html>
