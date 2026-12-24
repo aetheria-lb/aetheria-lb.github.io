@@ -62,7 +62,7 @@ section+section:not(.offer){border-top:1px solid var(--line)}
 @media(max-width:700px){.row{grid-auto-columns:calc((100% - 16px)/2)}}
 section:not(.offer) .row{grid-auto-flow:row;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible;scroll-snap-type:none;row-gap:24px}
 @media(max-width:700px){section:not(.offer) .row{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.spot{scroll-snap-align:start;display:grid;gap:6px}
+.spot{scroll-snap-align:start;display:grid;gap:6px}.spot[hidden],section[hidden],nav a[hidden]{display:none}.ord:disabled{opacity:.55;cursor:default}
 .ph{aspect-ratio:4/5;border:1.5px dashed var(--line);border-radius:6px;display:grid;place-items:center;color:var(--muted);font-size:14px;background:var(--card)}
 .offer .ph{border-color:rgba(251,238,226,.35);background:rgba(255,255,255,.06);color:var(--offer-ink)}
 .spot img.ph{width:100%;object-fit:cover;border:0;display:block}
@@ -100,6 +100,7 @@ footer{border-top:1px solid var(--line);padding-block:28px;color:var(--muted);fo
 <div class="sh" id="sh" hidden><div class="shb" role="dialog" aria-modal="true" aria-labelledby="shn"><button class="shx" type="button" aria-label="Close">×</button><p class="shn" id="shn"></p><p class="shp" id="shp"></p><div class="o-colors" hidden></div><div class="o-tone" hidden></div><div class="o-chains" hidden></div><p class="o-total" hidden></p><p class="o-need" hidden>Please choose a color first.</p><a class="ob o-wa" target="_blank" rel="noopener">Order on WhatsApp</a><button class="ob o-igb" type="button">Order on Instagram</button><div class="o-igs" hidden><p class="o-igt"></p><textarea class="o-igm" readonly rows="5" hidden></textarea><a class="ob" href="https://ig.me/m/aetheria_i0" target="_blank" rel="noopener">Open Instagram</a></div><p class="shd">WhatsApp +961 76 914 258 · Instagram @aetheria_i0</p></div></div>
 <footer><div class="w">Aetheria · Handmade crystal &amp; accessories · Delivery all over Lebanon · Whish / COD</div></footer>
 <script src="order.js?v=bfa50a2f"></script>
+<script src="sheet.js?v=8487659c"></script>
 <script>
 {
 const CHAIN="+$0.5 adjustable black chain\n+$1.5 stainless steel chain (silver-gold)";
@@ -129,7 +130,7 @@ const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
 const pic=(img,n)=>Array.isArray(img)?`<div class="gal"><div class="track">${img.map((m,i)=>`<img class="ph" src="img/${m}.jpg" alt="${esc(n)}, photo ${i+1}" loading="lazy">`).join("")}</div><span class="cnt">1/${img.length}</span><button class="nx" aria-label="Next photo">›</button></div>`:`<img class="ph" src="img/${img}.jpg" alt="${esc(n)}" loading="lazy">`;
 const CHAINED=/^(new-year|wire-wrapped|necklaces)$/;/* categories worn on a chain */
 const INCL=new Set(["Fire Disc","Donut Necklace"]);/* pieces that come with their own chain */
-const item=(d,ch)=>([img,n,p=d,cols])=>`<div class="spot">${pic(img,n)}<p>${esc(n)}</p>${p?`<p class="p">${esc(p)}</p>`:""}<button class="ord" type="button" data-n="${esc(n)}" data-p="${esc(p)}"${ch?(ch==="pick"?' data-c="pick"':INCL.has(n)?' data-c="inc"':' data-c="1"'):""}${cols?` data-colors="${esc(cols.map((c,i)=>c+"|img/"+img[i+1]+".jpg").join(","))}"`:""}>Order</button></div>`;
+const item=(d,ch)=>([img,n,p=d,cols])=>`<div class="spot" data-code="${slug(n)}">${pic(img,n)}<p class="nm">${esc(n)}</p>${p?`<p class="p">${esc(p)}</p>`:""}<button class="ord" type="button" data-code="${slug(n)}" data-n="${esc(n)}" data-p="${esc(p)}"${ch?(ch==="pick"?' data-c="pick"':INCL.has(n)?' data-c="inc"':' data-c="1"'):""}${cols?` data-colors="${esc(cols.map((c,i)=>c+"|img/"+img[i+1]+".jpg").join(","))}"`:""}>Order</button></div>`;
 const spots=o=>Array.from({length:4},()=>`<div class="spot"><div class="ph">Photo</div><p>Piece name</p><p class="p">${o?"$5":"Price"}</p></div>`).join("");
 document.getElementById("nav").innerHTML=cats.map(c=>`<a href="#${c.id}">${esc(c.name)}</a>`).join("");
 document.getElementById("main").innerHTML=cats.map(c=>`<section id="${c.id}" class="${c.offer?"offer":""}"><div class="w" style="display:grid;gap:18px">
@@ -203,9 +204,18 @@ const cdI=setInterval(tick,1000);tick();
 const sh=document.getElementById("sh"),shut=()=>{sh.hidden=true;document.body.style.overflow=""};
 document.getElementById("main").addEventListener("click",e=>{const b=e.target.closest(".ord");if(!b)return;const n=b.dataset.n,p=b.dataset.p;
  document.getElementById("shn").textContent=n;document.getElementById("shp").textContent=p;document.getElementById("shp").hidden=!p;
- Order.setup(sh.querySelector(".shb"),{name:n,price:p,chain:b.dataset.c==="inc"?"included":b.dataset.c==="pick"?"pick":b.dataset.c==="1",colors:(b.dataset.colors||"").split(",").filter(Boolean).map(x=>{const[name,img]=x.split("|");return{name,img}}),link:SITE?SITE+"p/"+slug(n)+".html":""});
+ Order.setup(sh.querySelector(".shb"),{name:n,price:p,chain:b.dataset.c==="inc"?"included":b.dataset.c==="pick"?"pick":b.dataset.c==="1",colors:(b.dataset.colors||"").split(",").filter(Boolean).map(x=>{const[name,img]=x.split("|");return{name,img}}),link:SITE?SITE+"p/"+b.dataset.code+".html":""});
  sh.hidden=false;document.body.style.overflow="hidden";sh.querySelector(".shx").focus()});
 sh.querySelector(".shx").addEventListener("click",shut);sh.addEventListener("click",e=>{if(e.target===sh)shut()});addEventListener("keydown",e=>{if(e.key==="Escape"&&!sh.hidden)shut()});
+/* Names, prices and status from ray's Google Sheet; built-in values stay when the sheet can't be read */
+Sheet.load().then(map=>{if(!map)return;
+ document.querySelectorAll(".spot[data-code]").forEach(sp=>{const o=sp.querySelector(".ord"),pe=sp.querySelector(".p");
+  const v=Sheet.apply(map[sp.dataset.code],{name:o.dataset.n,price:o.dataset.p});
+  sp.querySelector(".nm").textContent=v.name;o.dataset.n=v.name;o.dataset.p=v.price;if(pe)pe.textContent=v.price;
+  sp.hidden=v.status==="hidden";o.disabled=v.status==="sold";o.textContent=v.status==="sold"?"Sold out":"Order"});
+ document.querySelectorAll("#main section").forEach(sc=>{const all=sc.querySelectorAll(".spot[data-code]");if(!all.length)return;
+  const gone=[...all].every(x=>x.hidden);sc.hidden=gone;const a=document.querySelector(`nav a[href="#${sc.id}"]`);if(a)a.hidden=gone});
+});
 lb.addEventListener("click",e=>{if(e.target===lb||e.target===lt)close()});
 addEventListener("keydown",e=>{if(e.key==="Escape"&&!lb.hidden)close()});
 document.getElementById("main").addEventListener("click",e=>{const im=e.target.closest("img.ph");if(!im)return;const sp=im.closest(".spot"),imgs=[...sp.querySelectorAll("img.ph")],i=imgs.indexOf(im);
