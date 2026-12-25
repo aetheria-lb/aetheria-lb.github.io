@@ -135,7 +135,7 @@ const cats=[
  {id:"trees",name:"Crystal Trees",price:"Price soon",more:"More coming soon!",items:[
   ["tree1","Snow Blossom Tree","$8"],["tree2","Rosewood Tree","$8"],["tree3","Lavender Tree","$6"],["tree4","Golden Eye Tree","$6"],[["tree5a","tree5b"],"Midnight Coral Tree","$10"]]},
  {id:"bookmarks",name:"Bookmarks",items:[
-  [["bm1a","bm1b"],"Bead Wave Bookmark","$3 · red, green or blue"],[["bm2a","bm2b","bm2c"],"Golden Blossom Bookmark","$5"],[["bm3b","bm3a"],"Crystal Spiral Bookmark","$5"]]},
+  [["bm1a","bm1b"],"Bead Wave Bookmark","$3 · red, green or blue"],[["bm2a","bm2b","bm2c"],"Cilia's Blossom","$5"],[["bm3b","bm3a"],"Crystal Spiral Bookmark","$5"]]},
  {id:"custom",name:"Custom Orders",price:"",items:[[["cus1a","cus1b","cus1c"],"Lilac Pearl Star Necklace"],["cus2","Golden Shell Pendant"],["cus3","White Moon Spiral"]]}
 ];
 cats.sort((a,b)=>!!b.items-!!a.items);
@@ -144,9 +144,10 @@ const slug=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
 const pic=(img,n)=>Array.isArray(img)?`<div class="gal"><div class="track">${img.map((m,i)=>`<img class="ph" src="img/${m}.jpg" alt="${esc(n)}, photo ${i+1}" loading="lazy">`).join("")}</div><span class="cnt">1/${img.length}</span><button class="nx" aria-label="Next photo">›</button></div>`:`<img class="ph" src="img/${img}.jpg" alt="${esc(n)}" loading="lazy">`;
 const CHAINED=/^(new-year|wire-wrapped|necklaces)$/;/* categories worn on a chain */
+const CODE={"Cilia's Blossom":"golden-blossom-bookmark"};/* keep old links when a piece is renamed */
 const SOLD=new Set(["Moon Glow Star","Night Stone","Night Stone Keychain"]);/* sold, kept on show */
 const INCL=new Set(["Fire Disc","Donut Necklace"]);/* pieces that come with their own chain */
-const item=(d,ch)=>([img,n,p=d,cols])=>`<div class="spot" data-code="${slug(n)}">${pic(img,n)}<p class="nm">${esc(n)}</p>${p?`<p class="p">${esc(p)}</p>`:""}<button class="ord${SOLD.has(n)?" sold":""}" type="button" data-code="${slug(n)}" data-n="${esc(n)}" data-p="${esc(p)}"${ch?(ch==="pick"?' data-c="pick"':INCL.has(n)?' data-c="inc"':' data-c="1"'):""}${SOLD.has(n)?" disabled":""}${cols?` data-colors="${esc(cols.map((c,i)=>c+"|img/"+img[i+1]+".jpg").join(","))}"`:""}>${SOLD.has(n)?"Sold":"Order"}</button></div>`;
+const item=(d,ch)=>([img,n,p=d,cols])=>`<div class="spot" data-code="${CODE[n]||slug(n)}">${pic(img,n)}<p class="nm">${esc(n)}</p>${p?`<p class="p">${esc(p)}</p>`:""}<button class="ord${SOLD.has(n)?" sold":""}" type="button" data-code="${CODE[n]||slug(n)}" data-n="${esc(n)}" data-p="${esc(p)}"${ch?(ch==="pick"?' data-c="pick"':INCL.has(n)?' data-c="inc"':' data-c="1"'):""}${SOLD.has(n)?" disabled":""}${cols?` data-colors="${esc(cols.map((c,i)=>c+"|img/"+img[i+1]+".jpg").join(","))}"`:""}>${SOLD.has(n)?"Sold":"Order"}</button></div>`;
 const spots=o=>Array.from({length:4},()=>`<div class="spot"><div class="ph">Photo</div><p>Piece name</p><p class="p">${o?"$5":"Price"}</p></div>`).join("");
 document.getElementById("nav").innerHTML=cats.map(c=>`<a href="#${c.id}">${esc(c.name)}</a>`).join("")+`<a href="#customize">Customize your piece!</a>`;
 document.getElementById("main").innerHTML=cats.map(c=>`<section id="${c.id}" class="${c.offer?"offer":""}"><div class="w" style="display:grid;gap:18px">
