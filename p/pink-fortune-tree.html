@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pink Fortune Tree · Aetheria</title>
+<meta name="description" content="$10 · Crystal Trees · Aetheria, handmade in Lebanon">
+<meta property="og:title" content="Pink Fortune Tree">
+<meta property="og:description" content="$10 · Crystal Trees · Aetheria, handmade in Lebanon">
+<meta property="og:image" content="https://aetheria-lb.github.io/img/tree6a.jpg">
+<meta property="og:url" content="https://aetheria-lb.github.io/p/pink-fortune-tree.html">
+<meta property="og:type" content="product">
+<link rel="stylesheet" href="../order.css?v=a7bc539a">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff;color:#2a211b;font:16px/1.55 Jost,system-ui,sans-serif}
+main{max-width:560px;margin:0 auto;padding:20px 16px 40px;display:grid;gap:12px}
+.logo{display:inline-block;line-height:0}.logo img{height:72px;width:auto;mix-blend-mode:multiply}
+.pics{display:grid;gap:10px}.pics img{width:100%;border-radius:14px;display:block}
+h1{font:600 38px/1.05 "Cormorant Garamond",Georgia,serif;margin:6px 0 0}.pr{margin:0;color:#7a6a5c;font-size:18px}.c{margin:0;color:#7a6a5c;font-size:14px}
+.box{display:grid;gap:10px}.box[hidden]{display:none}.so{margin:0;font-weight:600;font-size:18px;color:#c62828}.n{font-size:13px;color:#7a6a5c;margin:0}.all{color:#2a211b}
+</style></head><body><main>
+<a class="logo" href="../"><img src="../img/logo-libra.jpg" alt="Aetheria" width="563" height="704"></a>
+<div class="pics"><img src="../img/tree6a.jpg" alt="Pink Fortune Tree"><img src="../img/tree6b.jpg" alt="Pink Fortune Tree"></div>
+<h1>Pink Fortune Tree</h1><p class="pr">$10</p><p class="so" hidden></p><p class="c">Crystal Trees</p>
+<div class="box"><div class="o-colors" hidden></div><div class="o-tone" hidden></div><div class="o-chains" hidden></div><p class="o-total" hidden></p><p class="o-need" hidden>Please choose a color first.</p><a class="ob o-wa" href="https://wa.me/96176914258">Order on WhatsApp</a><button class="ob o-igb" type="button">Order on Instagram</button><div class="o-igs" hidden><p class="o-igt"></p><textarea class="o-igm" readonly rows="5" hidden></textarea><a class="ob" href="https://ig.me/m/aetheria_i0">Open Instagram</a></div></div>
+<a class="all" href="../">See all pieces</a>
+</main><script src="../order.js?v=ca33852f"></script><script src="../sheet.js?v=8487659c"></script><script>{const d={"name":"Pink Fortune Tree","price":"$10","sold":false,"chain":false,"colors":[],"link":"https://aetheria-lb.github.io/p/pink-fortune-tree.html"};
+const box=document.querySelector(".box"),so=document.querySelector(".so");Order.setup(box,d);
+const show=st=>{box.hidden=st!=="show";so.hidden=st==="show";so.textContent=st==="sold"?"Sold":"This piece isn't available right now."};show(d.sold?"sold":"show");
+Sheet.load().then(map=>{const r=map&&map["pink-fortune-tree"];if(!r)return;const v=Sheet.apply(r,{name:d.name,price:d.price});
+ document.querySelector("h1").textContent=v.name;document.title=v.name+" · Aetheria";const pr=document.querySelector(".pr");if(pr)pr.textContent=v.price;
+ show(v.status);if(v.status==="show")Order.setup(box,{...d,name:v.name,price:v.price})})}</script></body></html>
