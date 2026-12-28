@@ -28,9 +28,9 @@ header{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--
 .bar{display:flex;align-items:center;gap:20px;padding-block:14px;flex-wrap:wrap}
 .brand{text-align:center;padding-top:14px;background:var(--bg)}.logo{margin:0;line-height:0}.logo img{height:110px;width:auto;mix-blend-mode:multiply}
 nav{display:flex;gap:18px;overflow-x:auto;flex:1}nav a:first-child{margin-left:auto}nav a:last-child{margin-right:auto}
-nav a{flex:none;color:var(--muted);text-decoration:none;white-space:nowrap;font-size:15px;padding-block:8px}
+nav a{flex:none;color:var(--muted);transition:color .2s;text-decoration:none;white-space:nowrap;font-size:15px;padding-block:8px}
 @media(max-width:900px){nav a:first-child{margin-left:0}nav a:last-child{margin-right:0}nav{flex-basis:100%;justify-content:flex-start;gap:20px;padding-bottom:2px}.bar{gap:6px}}
-nav a:hover,nav a:focus-visible{color:var(--ink)}
+nav a:hover,nav a:focus-visible{color:var(--ink)}nav a.on{color:#c62828;font-weight:500}
 h2{font:600 clamp(32px,5vw,46px)/1.05 "Cormorant Garamond",Georgia,serif;margin:0}
 .sub{margin:0;white-space:pre-line;color:var(--muted)}
 .offer{background:var(--offer);color:var(--offer-ink);padding-block:48px}
@@ -60,8 +60,8 @@ section{display:grid;gap:18px;padding-block:44px}
 section+section:not(.offer){border-top:1px solid var(--line)}
 .row{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 48px)/4);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
 @media(max-width:700px){.row{grid-auto-columns:calc((100% - 16px)/2)}}
-section:not(.offer) .row{grid-auto-flow:row;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible;scroll-snap-type:none;row-gap:24px}
-@media(max-width:700px){section:not(.offer) .row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+section .row{grid-auto-flow:row;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible;scroll-snap-type:none;row-gap:24px}
+@media(max-width:700px){section .row{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .cz{border-top:1px solid var(--line)}.czf{display:grid;gap:14px}.czf fieldset{border:0;margin:0;padding:0;display:grid;gap:8px}.czf legend{padding:0;margin-bottom:8px;font-weight:500}
 .tys{display:flex;flex-wrap:wrap;gap:8px}.ty{position:relative;cursor:pointer}.ty input{position:absolute;opacity:0;pointer-events:none}.ty span{display:inline-block;padding:9px 14px;min-height:40px;border:1px solid var(--line);border-radius:99px;background:#fff}
 .ty input:checked+span{border:1.5px solid #1a1512;font-weight:500}.ty input:focus-visible+span{outline:2px solid #1a1512;outline-offset:2px}
@@ -122,7 +122,8 @@ const CHAIN="+$0.5 adjustable black chain\n+$1.5 stainless steel chain (silver-g
 const cats=[
  {id:"new-year",name:"New Year's Offer",sub:"$5 each piece",offer:true,items:[
   ["rose","Rose Agate"],["ember","Ember Agate"],["dusk","Dusk Agate"],["heart","Red Heart Agate"],["sea-green","Sea Glass Agate"],
-  ["lilac","Lilac Stone"],["honey","Honey Agate"],["sand","Sand Agate"],["milk","Milk Agate"]]},
+  ["lilac","Lilac Stone"],["honey","Honey Agate"],["sand","Sand Agate"],["milk","Milk Agate"],["off10","Violet Agate"],["off11","Ocean Agate"]]},
+ {id:"stone-offer",name:"Stone Offer",note:"A keychain or a necklace with a natural stone: $5 each",keep:true},
  {id:"wire-wrapped",name:"Wire Wrapped Crystals & Stones",price:"Price soon",note:"Limited edition: each piece is one of a kind. We can make similar ones on request.",more:"More coming soon!",items:[
   ["wire1","Amber Swirl","$8"],["wire2","Moon Glow Star","$12"],["wire3","Night Stone","$10"],["wire4","White Spiral","$8"],
   ["wire5","Copper Storm","$8"],["wire6","Sage Wave","$6"],["wire7","Triple Spheres","$6"]]},
@@ -138,7 +139,7 @@ const cats=[
   [["bm1a","bm1b"],"Bead Wave Bookmark","$3 · red, green or blue"],[["bm2a","bm2b","bm2c"],"Cilia's Blossom","$5"],[["bm3b","bm3a"],"Crystal Spiral Bookmark","$5"]]},
  {id:"custom",name:"Custom Orders",price:"",items:[[["cus1a","cus1b","cus1c"],"Lilac Pearl Star Necklace"],["cus2","Golden Shell Pendant"],["cus3","White Moon Spiral"]]}
 ];
-cats.sort((a,b)=>!!b.items-!!a.items);
+cats.sort((a,b)=>!!(b.items||b.keep)-!!(a.items||a.keep));
 const SITE="https://aetheria-lb.github.io/";/* set to the live site address when built for hosting */
 const slug=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
@@ -152,7 +153,7 @@ const spots=o=>Array.from({length:4},()=>`<div class="spot"><div class="ph">Phot
 document.getElementById("nav").innerHTML=cats.map(c=>`<a href="#${c.id}">${esc(c.name)}</a>`).join("")+`<a href="#customize">Customize your piece!</a>`;
 document.getElementById("main").innerHTML=cats.map(c=>`<section id="${c.id}" class="${c.offer?"offer":""}"><div class="w" style="display:grid;gap:18px">
 ${c.offer?"<div class=\"ohd\"><div>":"<div>"}<h2>${c.offer?esc(c.name).replace("Offer","<span>Offer</span>"):esc(c.name)}</h2>${c.offer?`<p class="sub">${esc(c.sub)}</p></div><div class="cd" id="cd"></div>`:c.note?`<p class="sub">${esc(c.note)}</p>`:""}</div>
-${c.soon?`<p class="soon">Coming soon</p>`:`<div class="row">${c.items?c.items.map(item(c.price??"$5",CHAINED.test(c.id))).join(""):spots(c.offer)}</div>${(c.parts||[]).map(pt=>`<h3 class="part">${esc(pt.name)}</h3><div class="row">${pt.items.map(item(c.price||"$5",pt.name==="Simple Wire"?"pick":CHAINED.test(c.id))).join("")}</div>`).join("")}${c.more?`<p class="more">${esc(c.more)}</p>`:""}`}</div></section>`).join("");
+${c.soon?`<p class="soon">Coming soon</p>`:`<div class="row">${c.items?c.items.map(item(c.price??"$5",CHAINED.test(c.id))).join(""):spots(c.offer||c.keep)}</div>${(c.parts||[]).map(pt=>`<h3 class="part">${esc(pt.name)}</h3><div class="row">${pt.items.map(item(c.price||"$5",pt.name==="Simple Wire"?"pick":CHAINED.test(c.id))).join("")}</div>`).join("")}${c.more?`<p class="more">${esc(c.more)}</p>`:""}`}</div></section>`).join("");
 for(const g of document.querySelectorAll(".gal")){const t=g.querySelector(".track"),c=g.querySelector(".cnt"),n=t.children.length,i=()=>Math.round(t.scrollLeft/t.clientWidth);
 t.addEventListener("scroll",()=>{c.textContent=`${i()+1}/${n}`},{passive:true});
 g.querySelector(".nx").addEventListener("click",()=>t.scrollTo({left:((i()+1)%n)*t.clientWidth,behavior:"smooth"}));}
@@ -191,11 +192,6 @@ cv.addEventListener("pointerdown",e=>{lastX=null;try{cv.setPointerCapture(e.poin
 cv.addEventListener("pointermove",e=>{if(e.pointerType!=="mouse"||e.buttons)push(e)});
 cv.addEventListener("pointerup",()=>lastX=null);cv.addEventListener("pointercancel",()=>lastX=null);
 for(const ev of["touchstart","touchmove"])cv.addEventListener(ev,e=>e.preventDefault(),{passive:false});
-/* Offer pieces slide slowly on their own, pause when touched */
-const row=off.querySelector(".row");let hold=0;const stop=()=>hold=Date.now()+7000;
-for(const e of["pointerdown","wheel","touchstart","focusin"])row.addEventListener(e,stop,{passive:true});
-setInterval(()=>{if(Date.now()<hold||document.hidden)return;const c=row.firstElementChild;if(!c)return;const step=c.offsetWidth+16;
- row.scrollTo({left:row.scrollLeft+step>row.scrollWidth-row.clientWidth+4?0:row.scrollLeft+step,behavior:"smooth"})},2200);
 /* Snow dots falling slowly behind the offer */
 const dt=document.createElement("canvas");dt.className="dots";dt.setAttribute("aria-hidden","true");off.prepend(dt);
 const dx=dt.getContext("2d");let DW=0,DH=0,fl=[],dRaf=0,dVis=true;
@@ -224,6 +220,13 @@ document.getElementById("main").addEventListener("click",e=>{const b=e.target.cl
  Order.setup(sh.querySelector(".shb"),{name:n,price:p,chain:b.dataset.c==="inc"?"included":b.dataset.c==="pick"?"pick":b.dataset.c==="1",colors:(b.dataset.colors||"").split(",").filter(Boolean).map(x=>{const[name,img]=x.split("|");return{name,img}}),link:SITE?SITE+"p/"+b.dataset.code+".html":""});
  sh.hidden=false;document.body.style.overflow="hidden";sh.querySelector(".shx").focus()});
 sh.querySelector(".shx").addEventListener("click",shut);sh.addEventListener("click",e=>{if(e.target===sh)shut()});addEventListener("keydown",e=>{if(e.key==="Escape"&&!sh.hidden)shut()});
+/* Top bar: the category on screen shows in red, and the bar slides to keep it in view */
+{const nv=document.getElementById("nav"),links=[...nv.querySelectorAll("a")],hd=document.querySelector("header");let cur=null,tk=0;
+ const mark=()=>{tk=0;const y=Math.max(hd.getBoundingClientRect().bottom+40,innerHeight*.35);let on=null;
+  for(const a of links){if(a.hidden)continue;const el=document.querySelector(a.getAttribute("href"));if(el&&!el.hidden&&el.getBoundingClientRect().top<=y)on=a}
+  if(on===cur)return;cur&&cur.classList.remove("on");cur=on;if(!on)return;on.classList.add("on");
+  nv.scrollTo({left:on.offsetLeft-nv.offsetLeft-(nv.clientWidth-on.offsetWidth)/2,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})};
+ addEventListener("scroll",()=>{if(!tk)tk=requestAnimationFrame(mark)},{passive:true});mark()}
 /* Customize your piece: build the message from the form; the photo is sent in the chat */
 {const f=document.getElementById("czf"),box=document.getElementById("czbox"),need=document.getElementById("czneed"),m=document.getElementById("czm");
  const val=()=>{const t=f.querySelector("input[name=cz-type]:checked")?.value||"",d=document.getElementById("cz-desc").value.trim(),mm=document.getElementById("cz-match").value.trim();
