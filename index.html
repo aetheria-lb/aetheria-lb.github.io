@@ -67,7 +67,7 @@ section .row{grid-auto-flow:row;grid-template-columns:repeat(4,minmax(0,1fr));ov
 .ty input:checked+span{border:1.5px solid #1a1512;font-weight:500}.ty input:focus-visible+span{outline:2px solid #1a1512;outline-offset:2px}
 .fl{display:grid;gap:6px;font-weight:500}.fl[hidden]{display:none}.fl :is(input,textarea){font:inherit;font-weight:400;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;resize:vertical;background:#fff;color:inherit}
 .czn{margin:0;color:var(--muted);font-size:15px}#czbox{display:grid;gap:10px;max-width:420px}
-.spot{scroll-snap-align:start;display:grid;gap:6px}.spot[hidden],section[hidden],nav a[hidden]{display:none}.ord:disabled,.ord.sold{opacity:1;cursor:default;color:#c62828;-webkit-text-fill-color:#c62828;border:1.5px solid #c62828;background:#fdecea;font-weight:600}.offer .ord:disabled,.offer .ord.sold{color:#fff;-webkit-text-fill-color:#fff;background:#c62828}
+.spot{scroll-snap-align:start;display:grid;gap:6px}.spot[hidden],section[hidden],nav a[hidden],.ord[hidden]{display:none}.ord:disabled,.ord.sold{opacity:1;cursor:default;color:#c62828;-webkit-text-fill-color:#c62828;border:1.5px solid #c62828;background:#fdecea;font-weight:600}.offer .ord:disabled,.offer .ord.sold{color:#fff;-webkit-text-fill-color:#fff;background:#c62828}
 .ph{aspect-ratio:4/5;border:1.5px dashed var(--line);border-radius:6px;display:grid;place-items:center;color:var(--muted);font-size:14px;background:var(--card)}
 .offer .ph{border-color:rgba(251,238,226,.35);background:rgba(255,255,255,.06);color:var(--offer-ink)}
 .spot img.ph{width:100%;object-fit:cover;border:0;display:block}
@@ -220,6 +220,8 @@ document.getElementById("main").addEventListener("click",e=>{const b=e.target.cl
  Order.setup(sh.querySelector(".shb"),{name:n,price:p,chain:b.dataset.c==="inc"?"included":b.dataset.c==="pick"?"pick":b.dataset.c==="1",colors:(b.dataset.colors||"").split(",").filter(Boolean).map(x=>{const[name,img]=x.split("|");return{name,img}}),link:SITE?SITE+"p/"+b.dataset.code+".html":""});
  sh.hidden=false;document.body.style.overflow="hidden";sh.querySelector(".shx").focus()});
 sh.querySelector(".shx").addEventListener("click",shut);sh.addEventListener("click",e=>{if(e.target===sh)shut()});addEventListener("keydown",e=>{if(e.key==="Escape"&&!sh.hidden)shut()});
+/* Custom Orders are shown as examples only, with no Order button */
+document.querySelectorAll("#custom .ord").forEach(b=>b.hidden=true);
 /* Top bar: the category on screen shows in red, and the bar slides to keep it in view */
 {const nv=document.getElementById("nav"),links=[...nv.querySelectorAll("a")],hd=document.querySelector("header");let cur=null,tk=0;
  const mark=()=>{tk=0;const y=Math.max(hd.getBoundingClientRect().bottom+40,innerHeight*.35);let on=null;
