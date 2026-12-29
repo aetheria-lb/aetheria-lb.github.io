@@ -83,7 +83,9 @@ section .row{grid-auto-flow:row;grid-template-columns:repeat(4,minmax(0,1fr));ov
 .ord{justify-self:start;margin-top:2px;font:inherit;font-size:14px;padding:7px 16px;min-height:36px;border-radius:99px;border:1px solid currentColor;background:none;color:var(--ink,#1a1512);cursor:pointer}
 .offer .ord{color:#fff}
 #stone-offer+section,#stone-offer{border-top:0!important}
-#stone-offer{background:linear-gradient(#e4e2df,#e4e2df calc(100% - 160px),var(--bg));padding-bottom:90px}
+@media(max-width:700px){#stone-offer .row>.spot:last-child:nth-child(odd){grid-column:1/-1;width:calc(50% - 8px);justify-self:center}}
+#stone-offer .sub,#stone-offer p{color:#3d3631}
+#stone-offer{background:linear-gradient(#cbc8c4,#cbc8c4 calc(100% - 180px),var(--bg));padding-bottom:90px}
 .oc{display:flex;justify-content:center;margin-top:16px}.oc .ord{justify-self:auto;padding:10px 34px;font-size:16px}
 .sh{position:fixed;inset:0;z-index:60;background:rgba(20,15,12,.45);display:grid;align-items:end;justify-items:center}.sh[hidden]{display:none}
 .shb{position:relative;width:min(480px,100%);background:#fff;color:#1a1512;border-radius:18px 18px 0 0;padding:22px 20px max(20px,env(safe-area-inset-bottom));display:grid;gap:10px}
@@ -127,9 +129,9 @@ const cats=[
  {id:"new-year",name:"New Year's Offer",sub:"$5 each piece",offer:true,items:[
   ["rose","Rose Agate"],["ember","Ember Agate"],["dusk","Dusk Agate"],["heart","Red Heart Agate"],["sea-green","Sea Glass Agate"],
   ["lilac","Lilac Stone"],["honey","Honey Agate"],["sand","Sand Agate"],["milk","Milk Agate"],["off10","Violet Agate"],["off11","Ocean Agate"]]},
- {id:"stone-offer",name:"Stone Offer",note:"Any stone, wrapped in any wire color you choose. $5 with a metal keyring or a black chain.",keep:true,examples:["img/stone-ex1.jpg","img/stone-ex2.jpg"],order:{n:"Stone Offer",p:"$5",c:"attach"},banner:"img/stone-banner.jpg"},
+ {id:"stone-offer",name:"Stone Offer",note:"Any stone, wrapped in any wire color you choose. $5 with a metal keyring or a black chain.",keep:true,examples:["img/stone-ex1.jpg","img/stone-ex2.jpg","img/wire3.jpg"],order:{n:"Stone Offer",p:"$5",c:"attach"},banner:"img/stone-banner.jpg"},
  {id:"wire-wrapped",name:"Wire Wrapped Crystals & Stones",price:"Price soon",note:"Limited edition: each piece is one of a kind. We can make similar ones on request.",more:"More coming soon!",items:[
-  ["wire1","Amber Swirl","$8"],["wire2","Moon Glow Star","$12"],["wire3","Night Stone","$10"],["wire4","White Spiral","$8"],
+  ["wire1","Amber Swirl","$8"],["wire2","Moon Glow Star","$12"],["wire4","White Spiral","$8"],
   ["wire5","Copper Storm","$8"],["wire6","Sage Wave","$6"],["wire7","Triple Spheres","$6"]]},
  {id:"necklaces",name:"Necklaces",price:"Price soon",items:[
   ["neck4","Blue Blossom Point","$8"],["neck2","Turquoise Lace","$8"],["neck3","Starry Night Point","$5"],["neck5","Pearl Bloom","$6"],["neck6","Fire Disc","$8"],
