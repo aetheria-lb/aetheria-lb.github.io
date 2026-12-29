@@ -103,12 +103,13 @@ main,footer{position:relative;z-index:1}
 section:not(.offer){background:transparent}
 .offer{position:relative;overflow:hidden}
 footer{border-top:1px solid var(--line);padding-block:28px;color:var(--muted);font-size:14px}
+.upto{margin:2px 0 0;color:#c62828;font-weight:600;letter-spacing:.02em}.upto.top{text-align:center;font-size:18px;margin:4px 0 8px;position:relative;z-index:2}
 .banner{display:block;width:100%;aspect-ratio:2/1;object-fit:cover;border-radius:14px;margin:0 0 14px}
 </style>
 </head>
 <body>
 <div class="stars" id="stars" aria-hidden="true"></div>
-<div class="brand"><h1 class="logo"><img src="img/logo-libra.jpg" alt="Aetheria" width="563" height="704"></h1></div><header><div class="w bar"><nav id="nav"></nav></div></header>
+<div class="brand"><h1 class="logo"><img src="img/logo-libra.jpg" alt="Aetheria" width="563" height="704"></h1><p class="upto top">Up to 20% off</p></div><header><div class="w bar"><nav id="nav"></nav></div></header>
 <main id="main"></main>
 <section id="customize" class="cz"><div class="w" style="display:grid;gap:14px;max-width:640px">
 <div><h2>Customize your piece!</h2><p class="sub">Tell us your idea and we'll make it for you. The price depends on the design, and we'll confirm it with you in the chat.</p></div>
@@ -153,7 +154,8 @@ const slug=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
 const pic=(img,n)=>Array.isArray(img)?`<div class="gal"><div class="track">${img.map((m,i)=>`<img class="ph" src="img/${m}.jpg" alt="${esc(n)}, photo ${i+1}" loading="lazy">`).join("")}</div><span class="cnt">1/${img.length}</span><button class="nx" aria-label="Next photo">›</button></div>`:`<img class="ph" src="img/${img}.jpg" alt="${esc(n)}" loading="lazy">`;
 const CHAINED=/^(new-year|wire-wrapped|necklaces)$/;
-const NOSALE=/^(new-year|stone-offer|trees|bookmarks)$/;/* sale everywhere else *//* categories worn on a chain */
+const NOSALE=/^(new-year|stone-offer|trees|bookmarks)$/;/* sale everywhere else */
+const onSale=c=>!NOSALE.test(c.id)&&[...(c.items||[]),...(c.parts||[]).flatMap(pt=>pt.items)].some(([,,p=c.price])=>p&&Order.salePrice(p)!==p);/* categories worn on a chain */
 const CODE={"Cilia's Blossom":"golden-blossom-bookmark"};/* keep old links when a piece is renamed */
 const SOLD=new Set(["Moon Glow Star","Night Stone","Night Stone Keychain"]);/* sold, kept on show */
 const INCL=new Set(["Fire Disc","Donut Necklace"]);/* pieces that come with their own chain */
@@ -161,7 +163,7 @@ const item=(d,ch,sl)=>([img,n,p=d,cols])=>`<div class="spot" data-code="${CODE[n
 const spots=(o,n=4)=>Array.from({length:n},()=>`<div class="spot"><div class="ph">Photo</div><p>Piece name</p><p class="p">${o?"$5":"Price"}</p></div>`).join("");
 document.getElementById("nav").innerHTML=cats.map(c=>`<a href="#${c.id}">${esc(c.name)}</a>`).join("")+`<a href="#customize">Customize your piece!</a>`;
 document.getElementById("main").innerHTML=cats.map(c=>`<section id="${c.id}" class="${c.offer?"offer":""}"><div class="w" style="display:grid;gap:18px">
-${c.offer?"<div class=\"ohd\"><div>":"<div>"}<h2>${c.offer?esc(c.name).replace("Offer","<span>Offer</span>"):esc(c.name)}</h2>${c.offer?`<p class="sub">${esc(c.sub)}</p></div><div class="cd" id="cd"></div>`:c.note?`<p class="sub">${esc(c.note)}</p>`:""}</div>
+${c.offer?"<div class=\"ohd\"><div>":"<div>"}<h2>${c.offer?esc(c.name).replace("Offer","<span>Offer</span>"):esc(c.name)}</h2>${onSale(c)?`<p class="upto">Up to 20% off</p>`:""}${c.offer?`<p class="sub">${esc(c.sub)}</p></div><div class="cd" id="cd"></div>`:c.note?`<p class="sub">${esc(c.note)}</p>`:""}</div>
 ${c.banner?`<img class="banner" src="${c.banner}" alt="${esc(c.name)}">`:""}${c.soon?`<p class="soon">Coming soon</p>`:`<div class="row">${c.items?c.items.map(item(c.price??"$5",CHAINED.test(c.id),!NOSALE.test(c.id))).join(""):(c.examples?c.examples.map(u=>`<div class="spot"><img class="ph" src="${u}" alt="${esc(c.name)} example" loading="lazy"></div>`).join(""):spots(c.offer||c.keep,c.spots))}</div>${c.order?`<div class="oc"><button class="ord" type="button" data-n="${esc(c.order.n)}" data-p="${esc(c.order.p)}" data-c="${c.order.c}" data-link="#${c.id}">Order</button></div>`:""}${(c.parts||[]).map(pt=>`<h3 class="part">${esc(pt.name)}</h3><div class="row">${pt.items.map(item(c.price||"$5",pt.name==="Simple Wire"?"pick":CHAINED.test(c.id),!NOSALE.test(c.id))).join("")}</div>`).join("")}${c.cz?`<p class="czl"><a href="#customize" data-type="Bookmark">${esc(c.cz)}</a></p>`:""}<p class="more">${esc(c.more||"More coming soon!")}</p>`}</div></section>`).join("");
 for(const g of document.querySelectorAll(".gal")){const t=g.querySelector(".track"),c=g.querySelector(".cnt"),n=t.children.length,i=()=>Math.round(t.scrollLeft/t.clientWidth);
 t.addEventListener("scroll",()=>{c.textContent=`${i()+1}/${n}`},{passive:true});
