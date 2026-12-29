@@ -124,7 +124,7 @@ const cats=[
  {id:"new-year",name:"New Year's Offer",sub:"$5 each piece",offer:true,items:[
   ["rose","Rose Agate"],["ember","Ember Agate"],["dusk","Dusk Agate"],["heart","Red Heart Agate"],["sea-green","Sea Glass Agate"],
   ["lilac","Lilac Stone"],["honey","Honey Agate"],["sand","Sand Agate"],["milk","Milk Agate"],["off10","Violet Agate"],["off11","Ocean Agate"]]},
- {id:"stone-offer",name:"Stone Offer",note:"Any stone, wrapped in any wire color you choose. $5 with a metal keyring or a black chain.",keep:true,spots:2,banner:"img/stone-banner.jpg"},
+ {id:"stone-offer",name:"Stone Offer",note:"Any stone, wrapped in any wire color you choose. $5 with a metal keyring or a black chain.",keep:true,examples:["img/stone-ex1.jpg","img/stone-ex2.jpg"],banner:"img/stone-banner.jpg"},
  {id:"wire-wrapped",name:"Wire Wrapped Crystals & Stones",price:"Price soon",note:"Limited edition: each piece is one of a kind. We can make similar ones on request.",more:"More coming soon!",items:[
   ["wire1","Amber Swirl","$8"],["wire2","Moon Glow Star","$12"],["wire3","Night Stone","$10"],["wire4","White Spiral","$8"],
   ["wire5","Copper Storm","$8"],["wire6","Sage Wave","$6"],["wire7","Triple Spheres","$6"]]},
@@ -154,7 +154,7 @@ const spots=(o,n=4)=>Array.from({length:n},()=>`<div class="spot"><div class="ph
 document.getElementById("nav").innerHTML=cats.map(c=>`<a href="#${c.id}">${esc(c.name)}</a>`).join("")+`<a href="#customize">Customize your piece!</a>`;
 document.getElementById("main").innerHTML=cats.map(c=>`<section id="${c.id}" class="${c.offer?"offer":""}"><div class="w" style="display:grid;gap:18px">
 ${c.offer?"<div class=\"ohd\"><div>":"<div>"}<h2>${c.offer?esc(c.name).replace("Offer","<span>Offer</span>"):esc(c.name)}</h2>${c.offer?`<p class="sub">${esc(c.sub)}</p></div><div class="cd" id="cd"></div>`:c.note?`<p class="sub">${esc(c.note)}</p>`:""}</div>
-${c.banner?`<img class="banner" src="${c.banner}" alt="${esc(c.name)}">`:""}${c.soon?`<p class="soon">Coming soon</p>`:`<div class="row">${c.items?c.items.map(item(c.price??"$5",CHAINED.test(c.id))).join(""):spots(c.offer||c.keep,c.spots)}</div>${(c.parts||[]).map(pt=>`<h3 class="part">${esc(pt.name)}</h3><div class="row">${pt.items.map(item(c.price||"$5",pt.name==="Simple Wire"?"pick":CHAINED.test(c.id))).join("")}</div>`).join("")}${c.more?`<p class="more">${esc(c.more)}</p>`:""}`}</div></section>`).join("");
+${c.banner?`<img class="banner" src="${c.banner}" alt="${esc(c.name)}">`:""}${c.soon?`<p class="soon">Coming soon</p>`:`<div class="row">${c.items?c.items.map(item(c.price??"$5",CHAINED.test(c.id))).join(""):(c.examples?c.examples.map(u=>`<div class="spot"><img class="ph" src="${u}" alt="${esc(c.name)} example" loading="lazy"></div>`).join(""):spots(c.offer||c.keep,c.spots))}</div>${(c.parts||[]).map(pt=>`<h3 class="part">${esc(pt.name)}</h3><div class="row">${pt.items.map(item(c.price||"$5",pt.name==="Simple Wire"?"pick":CHAINED.test(c.id))).join("")}</div>`).join("")}${c.more?`<p class="more">${esc(c.more)}</p>`:""}`}</div></section>`).join("");
 for(const g of document.querySelectorAll(".gal")){const t=g.querySelector(".track"),c=g.querySelector(".cnt"),n=t.children.length,i=()=>Math.round(t.scrollLeft/t.clientWidth);
 t.addEventListener("scroll",()=>{c.textContent=`${i()+1}/${n}`},{passive:true});
 g.querySelector(".nx").addEventListener("click",()=>t.scrollTo({left:((i()+1)%n)*t.clientWidth,behavior:"smooth"}));}
@@ -253,7 +253,7 @@ lb.addEventListener("click",e=>{if(e.target===lb||e.target===lt)close()});
 addEventListener("keydown",e=>{if(e.key==="Escape"&&!lb.hidden)close()});
 document.getElementById("main").addEventListener("click",e=>{const im=e.target.closest("img.ph");if(!im)return;const sp=im.closest(".spot"),imgs=[...sp.querySelectorAll("img.ph")],i=imgs.indexOf(im);
  lt.innerHTML=imgs.map(m=>`<img src="${m.getAttribute("src")}" alt="${m.alt.replace(/"/g,"&quot;")}">`).join("");
- lc.textContent=sp.querySelector("p").textContent+" · "+sp.querySelector(".p").textContent+(imgs.length>1?" · swipe for more photos":"");
+ const nm=sp.querySelector("p"),pr=sp.querySelector(".p");lc.textContent=nm?nm.textContent+(pr?" · "+pr.textContent:"")+(imgs.length>1?" · swipe for more photos":""):"";
  lb.hidden=false;document.body.style.overflow="hidden";requestAnimationFrame(()=>lt.scrollLeft=i*lt.clientWidth);lb.querySelector(".x").focus()});
 /* Stars like the drawing: thin four-point stars with long rays, some with dotted trails */
 const star=(s,y=1.5)=>`M0,${-s*y} C${s*.05},${-s*.22} ${s*.22},${-s*.05} ${s},0 C${s*.22},${s*.05} ${s*.05},${s*.22} 0,${s*y} C${-s*.05},${s*.22} ${-s*.22},${s*.05} ${-s},0 C${-s*.22},${-s*.05} ${-s*.05},${-s*.22} 0,${-s*y}Z`;
