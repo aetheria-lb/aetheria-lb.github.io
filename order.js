@@ -10,7 +10,13 @@ window.Order = (() => {
   /* chain "attach": one item is included, the customer picks which */
   const ATTACH = ["Adjustable black chain", "Metal keyring"];
   const WA = "https://wa.me/96176914258?text=";
-  const money = v => "$" + (Math.round(v * 100) / 100);
+  const money = v => { const r = Math.round(v * 100) / 100; return "$" + (r % 1 ? r.toFixed(2) : r) };
+  /* Sale: 20% off pieces marked sale (all but the Stone Offer and New Year's Offer) */
+  const SALE = 0.2;
+  const lead = /^\$(\d+(?:\.\d+)?)/;
+  const salePrice = p => { const m = lead.exec(p || ""); return m ? p.replace(lead, money(+m[1] * (1 - SALE))) : p };
+  const priceHTML = (p, sale) => { const m = sale && lead.exec(p || ""); if (!m) return esc(p || "");
+    return `<s class="was">${money(+m[1])}</s> <span class="now">${money(+m[1] * (1 - SALE))}</span>${esc(p.slice(m[0].length))}` };
   const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
 
   const copy = (box, m) => {
@@ -24,7 +30,9 @@ window.Order = (() => {
     try { navigator.clipboard.writeText(m).then(() => done(true), () => done(old())) } catch (e) { done(old()) }
   };
 
-  const setup = (box, { name, price, chain, link, colors }) => {
+  const setup = (box, { name, price, chain, link, colors, sale }) => {
+    const was = sale && lead.exec(price || "") ? money(+lead.exec(price)[1]) : "";
+    if (was) price = salePrice(price);
     const base = /^\$(\d+(\.\d+)?)/.exec(price || "");
     const list = box.querySelector(".o-chains"), total = box.querySelector(".o-total");
     let pick = null, color = null, tone = null;
@@ -52,7 +60,7 @@ window.Order = (() => {
       const c = CHAINS.find(x => x[0] === pick), sum = base ? +base[1] + (c ? c[2] : 0) : null;
       const lines = [`Hi Aetheria! I'd like to order: ${name}`];
       if (colors.length) lines.push(`Color: ${color || "not chosen"}`);
-      if (price) lines.push(`Price: ${price}`);
+      if (price) lines.push(`Price: ${price}${was ? ` (20% off, was ${was})` : ""}`);
       if (chain === "included") lines.push("Chain: included");
       else if (chain === "pick") lines.push(`Chain: included, ${tone ? tone.toLowerCase() : "not chosen"}`);
       else if (chain === "attach") lines.push(`With: ${tone || "not chosen"}`);
@@ -77,5 +85,5 @@ window.Order = (() => {
     box.querySelector(".o-igb").onclick = e => { if (!blocked(e)) copy(box, msg().text) };
     update();
   };
-  return { setup, copy };
+  return { setup, copy, salePrice, priceHTML, SALE };
 })();
