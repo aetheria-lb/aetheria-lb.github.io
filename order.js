@@ -11,12 +11,16 @@ window.Order = (() => {
   const ATTACH = ["Adjustable black chain", "Metal keyring"];
   const WA = "https://wa.me/96176914258?text=";
   const money = v => { const r = Math.round(v * 100) / 100; return "$" + (r % 1 ? r.toFixed(2) : r) };
-  /* Sale: 20% off pieces marked sale (all but the Stone Offer and New Year's Offer) */
+  /* Sale on pieces marked sale (not the offers, trees or bookmarks): 20% off, then rounded up
+     to the next half or whole dollar (6.40 -> 6.50, 9.60 -> 10), and $4 becomes $5 (ray) */
   const SALE = 0.2;
   const lead = /^\$(\d+(?:\.\d+)?)/;
-  const salePrice = p => { const m = lead.exec(p || ""); return m ? p.replace(lead, money(+m[1] * (1 - SALE))) : p };
-  const priceHTML = (p, sale) => { const m = sale && lead.exec(p || ""); if (!m) return esc(p || "");
-    return `<s class="was">${money(+m[1])}</s> <span class="now">${money(+m[1] * (1 - SALE))}</span>${esc(p.slice(m[0].length))}` };
+  const cut = v => { let r = Math.round(v * (1 - SALE) * 100) / 100; const f = r - Math.floor(r);
+    if (f > 0.5) r = Math.ceil(r); else if (f > 0) r = Math.floor(r) + 0.5; if (r === 4) r = 5; return r };
+  const onSale = (p, sale) => { const m = sale && lead.exec(p || ""); return m && cut(+m[1]) < +m[1] ? m : null };
+  const salePrice = p => { const m = onSale(p, true); return m ? p.replace(lead, money(cut(+m[1]))) : p };
+  const priceHTML = (p, sale) => { const m = onSale(p, sale); if (!m) return esc(p || "");
+    return `<s class="was">${money(+m[1])}</s> <span class="now">${money(cut(+m[1]))}</span>${esc(p.slice(m[0].length))}` };
   const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
 
   const copy = (box, m) => {
@@ -31,7 +35,7 @@ window.Order = (() => {
   };
 
   const setup = (box, { name, price, chain, link, colors, sale }) => {
-    const was = sale && lead.exec(price || "") ? money(+lead.exec(price)[1]) : "";
+    const was = onSale(price, sale) ? money(+lead.exec(price)[1]) : "";
     if (was) price = salePrice(price);
     const base = /^\$(\d+(\.\d+)?)/.exec(price || "");
     const list = box.querySelector(".o-chains"), total = box.querySelector(".o-total");
@@ -60,7 +64,7 @@ window.Order = (() => {
       const c = CHAINS.find(x => x[0] === pick), sum = base ? +base[1] + (c ? c[2] : 0) : null;
       const lines = [`Hi Aetheria! I'd like to order: ${name}`];
       if (colors.length) lines.push(`Color: ${color || "not chosen"}`);
-      if (price) lines.push(`Price: ${price}${was ? ` (20% off, was ${was})` : ""}`);
+      if (price) lines.push(`Price: ${was ? price.replace(lead, m => `${m} (was ${was})`) : price}`);
       if (chain === "included") lines.push("Chain: included");
       else if (chain === "pick") lines.push(`Chain: included, ${tone ? tone.toLowerCase() : "not chosen"}`);
       else if (chain === "attach") lines.push(`With: ${tone || "not chosen"}`);
@@ -85,5 +89,5 @@ window.Order = (() => {
     box.querySelector(".o-igb").onclick = e => { if (!blocked(e)) copy(box, msg().text) };
     update();
   };
-  return { setup, copy, salePrice, priceHTML, SALE };
+  return { setup, copy, salePrice, priceHTML, cut, SALE };
 })();
