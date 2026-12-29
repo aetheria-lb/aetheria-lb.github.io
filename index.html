@@ -82,6 +82,7 @@ section .row{grid-auto-flow:row;grid-template-columns:repeat(4,minmax(0,1fr));ov
 .nx:focus-visible{outline:2px solid var(--ink)}
 .ord{justify-self:start;margin-top:2px;font:inherit;font-size:14px;padding:7px 16px;min-height:36px;border-radius:99px;border:1px solid currentColor;background:none;color:var(--ink,#1a1512);cursor:pointer}
 .offer .ord{color:#fff}
+.oc{display:flex;justify-content:center;margin-top:16px}.oc .ord{justify-self:auto;padding:10px 34px;font-size:16px}
 .sh{position:fixed;inset:0;z-index:60;background:rgba(20,15,12,.45);display:grid;align-items:end;justify-items:center}.sh[hidden]{display:none}
 .shb{position:relative;width:min(480px,100%);background:#fff;color:#1a1512;border-radius:18px 18px 0 0;padding:22px 20px max(20px,env(safe-area-inset-bottom));display:grid;gap:10px}
 .shb p{margin:0}.shn{font:600 24px/1.15 "Cormorant Garamond",Georgia,serif;padding-right:36px}.shp{color:#6b5f55}.shd{font-size:13px;color:#6b5f55}
@@ -115,7 +116,7 @@ footer{border-top:1px solid var(--line);padding-block:28px;color:var(--muted);fo
 </form></div></section>
 <div class="sh" id="sh" hidden><div class="shb" role="dialog" aria-modal="true" aria-labelledby="shn"><button class="shx" type="button" aria-label="Close">×</button><p class="shn" id="shn"></p><p class="shp" id="shp"></p><div class="o-colors" hidden></div><div class="o-tone" hidden></div><div class="o-chains" hidden></div><p class="o-total" hidden></p><p class="o-need" hidden>Please choose a color first.</p><a class="ob o-wa" target="_blank" rel="noopener">Order on WhatsApp</a><button class="ob o-igb" type="button">Order on Instagram</button><div class="o-igs" hidden><p class="o-igt"></p><textarea class="o-igm" readonly rows="5" hidden></textarea><a class="ob" href="https://ig.me/m/aetheria_i0" target="_blank" rel="noopener">Open Instagram</a></div><p class="shd">WhatsApp +961 76 914 258 · Instagram @aetheria_i0</p></div></div>
 <footer><div class="w">Aetheria · Handmade crystal &amp; accessories · Delivery all over Lebanon · Whish / COD</div></footer>
-<script src="order.js?v=29ecb7e7"></script>
+<script src="order.js?v=df768e08"></script>
 <script src="sheet.js?v=8487659c"></script>
 <script>
 {
@@ -124,7 +125,7 @@ const cats=[
  {id:"new-year",name:"New Year's Offer",sub:"$5 each piece",offer:true,items:[
   ["rose","Rose Agate"],["ember","Ember Agate"],["dusk","Dusk Agate"],["heart","Red Heart Agate"],["sea-green","Sea Glass Agate"],
   ["lilac","Lilac Stone"],["honey","Honey Agate"],["sand","Sand Agate"],["milk","Milk Agate"],["off10","Violet Agate"],["off11","Ocean Agate"]]},
- {id:"stone-offer",name:"Stone Offer",note:"Any stone, wrapped in any wire color you choose. $5 with a metal keyring or a black chain.",keep:true,examples:["img/stone-ex1.jpg","img/stone-ex2.jpg"],banner:"img/stone-banner.jpg"},
+ {id:"stone-offer",name:"Stone Offer",note:"Any stone, wrapped in any wire color you choose. $5 with a metal keyring or a black chain.",keep:true,examples:["img/stone-ex1.jpg","img/stone-ex2.jpg"],order:{n:"Stone Offer",p:"$5",c:"attach"},banner:"img/stone-banner.jpg"},
  {id:"wire-wrapped",name:"Wire Wrapped Crystals & Stones",price:"Price soon",note:"Limited edition: each piece is one of a kind. We can make similar ones on request.",more:"More coming soon!",items:[
   ["wire1","Amber Swirl","$8"],["wire2","Moon Glow Star","$12"],["wire3","Night Stone","$10"],["wire4","White Spiral","$8"],
   ["wire5","Copper Storm","$8"],["wire6","Sage Wave","$6"],["wire7","Triple Spheres","$6"]]},
@@ -154,7 +155,7 @@ const spots=(o,n=4)=>Array.from({length:n},()=>`<div class="spot"><div class="ph
 document.getElementById("nav").innerHTML=cats.map(c=>`<a href="#${c.id}">${esc(c.name)}</a>`).join("")+`<a href="#customize">Customize your piece!</a>`;
 document.getElementById("main").innerHTML=cats.map(c=>`<section id="${c.id}" class="${c.offer?"offer":""}"><div class="w" style="display:grid;gap:18px">
 ${c.offer?"<div class=\"ohd\"><div>":"<div>"}<h2>${c.offer?esc(c.name).replace("Offer","<span>Offer</span>"):esc(c.name)}</h2>${c.offer?`<p class="sub">${esc(c.sub)}</p></div><div class="cd" id="cd"></div>`:c.note?`<p class="sub">${esc(c.note)}</p>`:""}</div>
-${c.banner?`<img class="banner" src="${c.banner}" alt="${esc(c.name)}">`:""}${c.soon?`<p class="soon">Coming soon</p>`:`<div class="row">${c.items?c.items.map(item(c.price??"$5",CHAINED.test(c.id))).join(""):(c.examples?c.examples.map(u=>`<div class="spot"><img class="ph" src="${u}" alt="${esc(c.name)} example" loading="lazy"></div>`).join(""):spots(c.offer||c.keep,c.spots))}</div>${(c.parts||[]).map(pt=>`<h3 class="part">${esc(pt.name)}</h3><div class="row">${pt.items.map(item(c.price||"$5",pt.name==="Simple Wire"?"pick":CHAINED.test(c.id))).join("")}</div>`).join("")}${c.more?`<p class="more">${esc(c.more)}</p>`:""}`}</div></section>`).join("");
+${c.banner?`<img class="banner" src="${c.banner}" alt="${esc(c.name)}">`:""}${c.soon?`<p class="soon">Coming soon</p>`:`<div class="row">${c.items?c.items.map(item(c.price??"$5",CHAINED.test(c.id))).join(""):(c.examples?c.examples.map(u=>`<div class="spot"><img class="ph" src="${u}" alt="${esc(c.name)} example" loading="lazy"></div>`).join(""):spots(c.offer||c.keep,c.spots))}</div>${c.order?`<div class="oc"><button class="ord" type="button" data-n="${esc(c.order.n)}" data-p="${esc(c.order.p)}" data-c="${c.order.c}" data-link="#${c.id}">Order</button></div>`:""}${(c.parts||[]).map(pt=>`<h3 class="part">${esc(pt.name)}</h3><div class="row">${pt.items.map(item(c.price||"$5",pt.name==="Simple Wire"?"pick":CHAINED.test(c.id))).join("")}</div>`).join("")}${c.more?`<p class="more">${esc(c.more)}</p>`:""}`}</div></section>`).join("");
 for(const g of document.querySelectorAll(".gal")){const t=g.querySelector(".track"),c=g.querySelector(".cnt"),n=t.children.length,i=()=>Math.round(t.scrollLeft/t.clientWidth);
 t.addEventListener("scroll",()=>{c.textContent=`${i()+1}/${n}`},{passive:true});
 g.querySelector(".nx").addEventListener("click",()=>t.scrollTo({left:((i()+1)%n)*t.clientWidth,behavior:"smooth"}));}
@@ -218,7 +219,7 @@ const cdI=setInterval(tick,1000);tick();
 const sh=document.getElementById("sh"),shut=()=>{sh.hidden=true;document.body.style.overflow=""};
 document.getElementById("main").addEventListener("click",e=>{const b=e.target.closest(".ord");if(!b)return;const n=b.dataset.n,p=b.dataset.p;
  document.getElementById("shn").textContent=n;document.getElementById("shp").textContent=p;document.getElementById("shp").hidden=!p;
- Order.setup(sh.querySelector(".shb"),{name:n,price:p,chain:b.dataset.c==="inc"?"included":b.dataset.c==="pick"?"pick":b.dataset.c==="1",colors:(b.dataset.colors||"").split(",").filter(Boolean).map(x=>{const[name,img]=x.split("|");return{name,img}}),link:SITE?SITE+"p/"+b.dataset.code+".html":""});
+ Order.setup(sh.querySelector(".shb"),{name:n,price:p,chain:b.dataset.c==="inc"?"included":b.dataset.c==="pick"||b.dataset.c==="attach"?b.dataset.c:b.dataset.c==="1",colors:(b.dataset.colors||"").split(",").filter(Boolean).map(x=>{const[name,img]=x.split("|");return{name,img}}),link:SITE?SITE+(b.dataset.link||"p/"+b.dataset.code+".html"):""});
  sh.hidden=false;document.body.style.overflow="hidden";sh.querySelector(".shx").focus()});
 sh.querySelector(".shx").addEventListener("click",shut);sh.addEventListener("click",e=>{if(e.target===sh)shut()});addEventListener("keydown",e=>{if(e.key==="Escape"&&!sh.hidden)shut()});
 /* Custom Orders are shown as examples only, with no Order button */

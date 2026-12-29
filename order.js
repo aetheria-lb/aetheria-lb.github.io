@@ -7,6 +7,8 @@ window.Order = (() => {
     ["silver", "Stainless steel chain, silver", 1],
     ["gold", "Stainless steel chain, gold", 1]
   ];
+  /* chain "attach": one item is included, the customer picks which */
+  const ATTACH = ["Adjustable black chain", "Metal keyring"];
   const WA = "https://wa.me/96176914258?text=";
   const money = v => "$" + (Math.round(v * 100) / 100);
   const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
@@ -33,12 +35,13 @@ window.Order = (() => {
       `<label class="o-col"><input type="radio" name="o-color" value="${esc(c.name)}"><img src="${esc(c.img)}" alt=""><span>${esc(c.name)}</span></label>`).join("") + `</div>` : "";
     cl.onchange = e => { if (!e.target.matches("input")) return; color = e.target.value; need.hidden = true; update() };
     const tn = box.querySelector(".o-tone");
-    tn.hidden = chain !== "pick";
-    tn.innerHTML = chain === "pick" ? `<p class="o-h">Chain included: choose silver or gold</p><div class="o-ts">` +
-      ["Silver", "Gold"].map(t => `<label class="o-c"><input type="radio" name="o-tone" value="${t}"><span>${t}</span></label>`).join("") + `</div>` : "";
+    const opts = chain === "pick" ? ["Silver", "Gold"] : chain === "attach" ? ATTACH : null;
+    tn.hidden = !opts;
+    tn.innerHTML = opts ? `<p class="o-h">${chain === "pick" ? "Chain included: choose silver or gold" : "Included: choose a chain or a keyring"}</p><div class="o-ts">` +
+      opts.map(t => `<label class="o-c"><input type="radio" name="o-tone" value="${t}"><span>${t}</span></label>`).join("") + `</div>` : "";
     tn.onchange = e => { if (!e.target.matches("input")) return; tone = e.target.value; need.hidden = true; update() };
     const blocked = e => {
-      const miss = colors.length && !color ? [cl, "Please choose a color first."] : chain === "pick" && !tone ? [tn, "Please choose silver or gold first."] : null;
+      const miss = colors.length && !color ? [cl, "Please choose a color first."] : chain === "pick" && !tone ? [tn, "Please choose silver or gold first."] : chain === "attach" && !tone ? [tn, "Please choose a chain or a keyring first."] : null;
       if (!miss) return false;
       e.preventDefault(); need.textContent = miss[1]; need.hidden = false; miss[0].scrollIntoView({ block: "center", behavior: "smooth" }); return true;
     };
@@ -52,6 +55,7 @@ window.Order = (() => {
       if (price) lines.push(`Price: ${price}`);
       if (chain === "included") lines.push("Chain: included");
       else if (chain === "pick") lines.push(`Chain: included, ${tone ? tone.toLowerCase() : "not chosen"}`);
+      else if (chain === "attach") lines.push(`With: ${tone || "not chosen"}`);
       else if (chain) lines.push(`Chain: ${c ? `${c[1]} (+${money(c[2])})` : "no chain"}`);
       if (sum !== null) lines.push(`Total: ${money(sum)} + delivery`);
       if (link) lines.push(link);
