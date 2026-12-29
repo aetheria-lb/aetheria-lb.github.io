@@ -4,8 +4,8 @@
 window.Order = (() => {
   const CHAINS = [
     ["black", "Adjustable black chain", 0.5],
-    ["silver", "Stainless steel chain, silver", 1.5],
-    ["gold", "Stainless steel chain, gold", 1.5]
+    ["silver", "Stainless steel chain, silver", 1],
+    ["gold", "Stainless steel chain, gold", 1]
   ];
   const WA = "https://wa.me/96176914258?text=";
   const money = v => "$" + (Math.round(v * 100) / 100);
