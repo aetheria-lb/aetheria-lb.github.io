@@ -214,8 +214,8 @@ lb.innerHTML='<button class="x" type="button" aria-label="Close">×</button><div
 const lt=lb.querySelector(".lt"),lc=lb.querySelector(".cap2");
 const close=()=>{lb.hidden=true;document.body.style.overflow=""};
 lb.querySelector(".x").addEventListener("click",close);
-/* Countdown to the end of 31 December, Beirut time */
-const cd=document.getElementById("cd"),END=Date.parse("2027-01-01T00:00:00+02:00");
+/* Countdown to the end of 8 January 2027, Beirut time */
+const cd=document.getElementById("cd"),END=Date.parse("2027-01-09T00:00:00+02:00");
 const tick=()=>{if(!cd)return;const left=END-Date.now();if(left<=0){cd.innerHTML="";clearInterval(cdI);return}
  const t=Math.floor(left/1000),v=[[Math.floor(t/86400),"days"],[Math.floor(t/3600)%24,"hours"],[Math.floor(t/60)%60,"min"],[t%60,"sec"]];
  cd.innerHTML=`<p>Offer ends in</p>`+v.map(([n,l])=>`<span>${String(n).padStart(2,"0")}<small>${l}</small></span>`).join("")};
