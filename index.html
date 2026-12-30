@@ -179,10 +179,14 @@ g.querySelector(".nx").addEventListener("click",()=>t.scrollTo({left:((i()+1)%n)
 const off=document.getElementById("new-year");
 const cv=document.createElement("canvas");cv.className="cap";cv.setAttribute("aria-hidden","true");off.appendChild(cv);const wh=document.createElement("p");wh.className="wipe";wh.textContent="wipe the snow!";off.appendChild(wh);
 /* Ramilou says hi next to the logo: on arrival she closes her eyes, smiles and waves (tap her to wave again) */
-{const sc=document.getElementById("sitcat"),F=[0,1,2,3,4,5].map(i=>{const m=new Image();m.src=`img/cat-wave${i}.webp`;return m.src});
+{const sc=document.getElementById("sitcat"),IM=[0,1,2,3,4,5].map(i=>{const m=new Image();m.src=`img/cat-wave${i}.webp`;return m}),F=IM.map(m=>m.src);
  let busy=false;const wave=()=>{if(busy)return;busy=true;const seq=[1,2,3,4,5,4,3,2,3,4,5,4,3,2,1,1,1,0],t=[160,120,110,110,110,110,110,110,110,110,110,110,110,120,140,500,300,0];let k=0;
   const step=()=>{sc.src=F[seq[k]];if(++k<seq.length)setTimeout(step,t[k-1]);else busy=false};step()};
- if(!matchMedia("(prefers-reduced-motion: reduce)").matches)setTimeout(wave,700);sc.addEventListener("click",wave)}
+ /* wave once the frames are loaded and the page is on screen (in-app browsers can open it hidden) */
+ const ready=Promise.all(IM.map(m=>m.decode?m.decode().catch(()=>{}):new Promise(r=>{m.onload=m.onerror=r})));
+ let done=false;const go=()=>{if(done||document.hidden)return;done=true;ready.then(()=>setTimeout(wave,600))};
+ go();document.addEventListener("visibilitychange",go);addEventListener("pageshow",e=>{if(e.persisted){done=false;go()}});
+ sc.addEventListener("click",wave)}
 const bl=document.createElement("canvas");bl.className="balls";bl.setAttribute("aria-hidden","true");off.appendChild(bl);
 const x=cv.getContext("2d"),bx=bl.getContext("2d");const CH=46,STEP=3,BASE=18;
 let W=0,cols=[],rest=[],balls=[],raf=0,lastX=null,touchT=0;
