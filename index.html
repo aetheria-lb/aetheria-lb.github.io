@@ -163,7 +163,7 @@ const CHAINED=/^(new-year|wire-wrapped|necklaces)$/;
 const NOSALE=/^(new-year|stone-offer|trees|bookmarks)$/;/* sale everywhere else */
 const onSale=c=>!NOSALE.test(c.id)&&[...(c.items||[]),...(c.parts||[]).flatMap(pt=>pt.items)].some(([,,p=c.price])=>p&&Order.salePrice(p)!==p);/* categories worn on a chain */
 const CODE={"Cilia's Blossom":"golden-blossom-bookmark"};/* keep old links when a piece is renamed */
-const SOLD=new Set(["Moon Glow Star","Night Stone","Night Stone Keychain"]);/* sold, kept on show */
+const SOLD=new Set(["Moon Glow Star","Rose Agate","Night Stone","Night Stone Keychain"]);/* sold, kept on show */
 const INCL=new Set(["Fire Disc","Donut Necklace"]);/* pieces that come with their own chain */
 const item=(d,ch,sl)=>([img,n,p=d,cols])=>`<div class="spot" data-code="${CODE[n]||slug(n)}">${pic(img,n)}<p class="nm">${esc(n)}</p>${p?`<p class="p">${Order.priceHTML(p,sl)}</p>`:""}<button class="ord${SOLD.has(n)?" sold":""}" type="button" data-code="${CODE[n]||slug(n)}" data-n="${esc(n)}" data-p="${esc(p)}"${sl?' data-sale="1"':""}${ch?(ch==="pick"?' data-c="pick"':INCL.has(n)?' data-c="inc"':' data-c="1"'):""}${SOLD.has(n)?" disabled":""}${cols?` data-colors="${esc(cols.map((c,i)=>c+"|img/"+img[i+1]+".jpg").join(","))}"`:""}>${SOLD.has(n)?"Sold":"Order"}</button></div>`;
 const spots=(o,n=4)=>Array.from({length:n},()=>`<div class="spot"><div class="ph">Photo</div><p>Piece name</p><p class="p">${o?"$5":"Price"}</p></div>`).join("");
@@ -202,7 +202,7 @@ const settle=()=>{let moving=false;const max=2.2;
  for(let k=0;k<2;k++)for(let i=0;i<cols.length-1;i++){const d=cols[i]-cols[i+1];if(Math.abs(d)>max){const m=(Math.abs(d)-max)/2*Math.sign(d);cols[i]-=m;cols[i+1]+=m;moving=true}}
  if(Date.now()-touchT>1500)for(let i=0;i<cols.length;i++){const d=rest[i]-cols[i];if(Math.abs(d)>.05){cols[i]+=d*.015;moving=true}}
  return moving};
-const anim=()=>{const H=off.offsetHeight,moving=settle();draw();bx.clearRect(0,0,W,H);
+const anim=()=>{const H=off.offsetHeight,moving=settle(),dd=devicePixelRatio||1;if(bl.height!==Math.round(H*dd)){bl.width=W*dd;bl.height=Math.round(H*dd);bx.setTransform(dd,0,0,dd,0,0)}/* the offer grows as photos load, keep the snowball layer the same size */draw();bx.clearRect(0,0,W,H);
  for(const b of balls){b.vy+=.32;b.x+=b.vx;b.y+=b.vy;b.vx*=.985;bx.fillStyle=`rgba(255,255,255,${Math.min(1,b.l/20)})`;bx.beginPath();bx.arc(b.x,b.y,b.r,0,7);bx.fill();b.l--}
  balls=balls.filter(b=>b.l>0&&b.y<H+8);raf=(balls.length||moving||Date.now()-touchT<1600)?requestAnimationFrame(anim):0};
 const kick=()=>{if(!raf)raf=requestAnimationFrame(anim)};
