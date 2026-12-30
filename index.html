@@ -28,7 +28,6 @@ header{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--
 .bar{display:flex;align-items:center;gap:20px;padding-block:14px;flex-wrap:wrap}
 .brand{text-align:center;padding-top:14px;background:var(--bg);position:relative}
 .sitcat{position:absolute;left:calc(50% + 56px);top:34px;width:66px;height:auto;z-index:2;cursor:pointer;-webkit-tap-highlight-color:transparent}
-#new-year{padding-bottom:104px!important}
 .nap{position:absolute;left:10px;bottom:-4px;width:118px;z-index:2;pointer-events:none;will-change:transform}.nap img{display:block;width:100%;height:auto}
 .zz{position:absolute;left:100px;top:4px;color:#fff;font:600 13px/1 Jost,sans-serif}.zz i{position:absolute;left:0;top:0;font-style:normal;opacity:0;animation:zz 3.6s linear infinite}.zz i:nth-child(2){animation-delay:1.2s;font-size:16px}.zz i:nth-child(3){animation-delay:2.4s;font-size:19px}
 @keyframes zz{0%{opacity:0;transform:translate(0,0)}15%{opacity:.95}80%{opacity:.6}100%{opacity:0;transform:translate(16px,-34px)}}
@@ -183,8 +182,6 @@ const cv=document.createElement("canvas");cv.className="cap";cv.setAttribute("ar
  let busy=false;const wave=()=>{if(busy)return;busy=true;const seq=[1,2,3,4,5,4,3,2,3,4,5,4,3,2,1,1,1,0],t=[160,120,110,110,110,110,110,110,110,110,110,110,110,120,140,500,300,0];let k=0;
   const step=()=>{sc.src=F[seq[k]];if(++k<seq.length)setTimeout(step,t[k-1]);else busy=false};step()};
  if(!matchMedia("(prefers-reduced-motion: reduce)").matches)setTimeout(wave,700);sc.addEventListener("click",wave)}
-/* Ramilou naps on the snow, bottom left; she sinks with the snow when it is wiped under her */
-const nap=document.createElement("div");nap.className="nap";nap.setAttribute("aria-hidden","true");nap.innerHTML=`<img src="img/cat-nap.png" alt="" width="300" height="216"><span class="zz"><i>z</i><i>z</i><i>Z</i></span>`;off.appendChild(nap);
 const bl=document.createElement("canvas");bl.className="balls";bl.setAttribute("aria-hidden","true");off.appendChild(bl);
 const x=cv.getContext("2d"),bx=bl.getContext("2d");const CH=46,STEP=3,BASE=18;
 let W=0,cols=[],rest=[],balls=[],raf=0,lastX=null,touchT=0;
@@ -194,7 +191,6 @@ const setup=()=>{const r=off.getBoundingClientRect(),d=devicePixelRatio||1;W=r.w
 const draw=()=>{x.clearRect(0,0,W,CH);x.beginPath();x.moveTo(0,CH);
  for(let i=0;i<cols.length;i++){const px=i*STEP,py=CH-cols[i];if(i==0)x.lineTo(px,py);else{const qx=(i-.5)*STEP,qy=CH-(cols[i-1]+cols[i])/2;x.quadraticCurveTo((i-1)*STEP,CH-cols[i-1],qx,qy)}}
  x.lineTo(W,CH-cols[cols.length-1]);x.lineTo(W,CH);x.closePath();
- {const a=Math.round(28/STEP),b=Math.min(cols.length,Math.round(118/STEP));let now=0,was=0;for(let i=a;i<b;i++){now+=cols[i];was+=rest[i]}nap.style.transform=`translateY(${Math.max(0,(was-now)/Math.max(1,b-a))*.9}px)`}
  const g=x.createLinearGradient(0,CH-34,0,CH);g.addColorStop(0,"#ffffff");g.addColorStop(1,"#e2e8ee");x.fillStyle=g;x.fill();
 };
 const settle=()=>{let moving=false;const max=2.2;
