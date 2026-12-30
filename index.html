@@ -265,6 +265,10 @@ document.querySelectorAll("#custom .ord").forEach(b=>b.hidden=true);
  f.addEventListener("input",()=>{need.hidden=true;upd()});f.addEventListener("change",()=>{need.hidden=true;upd()});f.addEventListener("submit",e=>e.preventDefault());
  box.querySelector(".o-wa").addEventListener("click",blocked);
  box.querySelector(".o-igb").addEventListener("click",e=>{if(blocked(e))return;Order.copy(box,val().text)});upd()}
+/* Tapping a category (or any in-page link) glides the page there instead of jumping */
+document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(!a||a.getAttribute("href").length<2)return;const t=document.getElementById(a.getAttribute("href").slice(1));if(!t)return;
+ e.preventDefault();const hh=document.querySelector("header").offsetHeight,y0=scrollY,y1=Math.max(0,t.getBoundingClientRect().top+scrollY-hh+1),d=y1-y0,T=Math.min(900,Math.max(350,Math.abs(d)*.35)),t0=performance.now();
+ const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;const f=now=>{const k=Math.min(1,(now-t0)/T);scrollTo(0,y0+d*ease(k));if(k<1)requestAnimationFrame(f);else history.replaceState(null,"",a.getAttribute("href"))};requestAnimationFrame(f)});
 /* "Customize your bookmark too!" picks Bookmark in the form */
 document.querySelectorAll(".czl a[data-type]").forEach(a=>a.addEventListener("click",()=>{const i=document.querySelector(`input[name=cz-type][value="${a.dataset.type}"]`);if(i){i.checked=true;i.dispatchEvent(new Event("change",{bubbles:true}))}}));
 /* Names, prices and status from ray's Google Sheet; built-in values stay when the sheet can't be read */
