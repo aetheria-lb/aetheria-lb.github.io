@@ -27,7 +27,8 @@ html{scroll-padding-top:72px}
 header{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2}
 .bar{display:flex;align-items:center;gap:20px;padding-block:14px;flex-wrap:wrap}
 .brand{text-align:center;padding-top:14px;background:var(--bg);position:relative}
-.sitcat{position:absolute;left:calc(50% + 56px);top:34px;width:66px;height:auto;z-index:2;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.perch{position:relative;margin:2px 16px 0;border-top:2px solid #c62828;border-radius:2px}
+.sitcat{position:absolute;right:6px;bottom:100%;margin-bottom:-1px;width:66px;height:auto;z-index:2;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .nap{position:absolute;left:10px;bottom:-4px;width:118px;z-index:2;pointer-events:none;will-change:transform}.nap img{display:block;width:100%;height:auto}
 .zz{position:absolute;left:100px;top:4px;color:#fff;font:600 13px/1 Jost,sans-serif}.zz i{position:absolute;left:0;top:0;font-style:normal;opacity:0;animation:zz 3.6s linear infinite}.zz i:nth-child(2){animation-delay:1.2s;font-size:16px}.zz i:nth-child(3){animation-delay:2.4s;font-size:19px}
 @keyframes zz{0%{opacity:0;transform:translate(0,0)}15%{opacity:.95}80%{opacity:.6}100%{opacity:0;transform:translate(16px,-34px)}}
@@ -114,7 +115,7 @@ footer{border-top:1px solid var(--line);padding-block:28px;color:var(--muted);fo
 </head>
 <body>
 <div class="stars" id="stars" aria-hidden="true"></div>
-<div class="brand"><h1 class="logo"><img src="img/logo-libra.jpg" alt="Aetheria" width="563" height="704"></h1><img class="sitcat" id="sitcat" src="img/cat-wave0.webp" alt="" aria-hidden="true" width="150" height="213"><p class="upto top">Up to 20% off</p></div><header><div class="w bar"><nav id="nav"></nav></div></header>
+<div class="brand"><h1 class="logo"><img src="img/logo-libra.jpg" alt="Aetheria" width="563" height="704"></h1><p class="upto top">Up to 20% off</p><div class="perch"><img class="sitcat" id="sitcat" src="img/cat-wave0.webp" alt="" aria-hidden="true" width="150" height="213"></div></div><header><div class="w bar"><nav id="nav"></nav></div></header>
 <main id="main"></main>
 <section id="customize" class="cz"><div class="w" style="display:grid;gap:14px;max-width:640px">
 <div><h2>Customize your piece!</h2><p class="sub">Tell us your idea and we'll make it for you. The price depends on the design, and we'll confirm it with you in the chat.</p></div>
