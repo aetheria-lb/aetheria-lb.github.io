@@ -26,7 +26,13 @@ html{scroll-padding-top:72px}
 .chains{padding-block:18px;color:var(--muted);font-size:15px;line-height:1.6}.chains p{margin:0}
 header{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2}
 .bar{display:flex;align-items:center;gap:20px;padding-block:14px;flex-wrap:wrap}
-.brand{text-align:center;padding-top:14px;background:var(--bg)}.logo{margin:0;line-height:0}.logo img{height:110px;width:auto;mix-blend-mode:multiply}
+.brand{text-align:center;padding-top:14px;background:var(--bg);position:relative}
+.sitcat{position:absolute;left:calc(50% + 56px);top:34px;width:66px;height:auto;z-index:2;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#new-year{padding-bottom:104px!important}
+.nap{position:absolute;left:10px;bottom:-4px;width:118px;z-index:2;pointer-events:none;will-change:transform}.nap img{display:block;width:100%;height:auto}
+.zz{position:absolute;left:100px;top:4px;color:#fff;font:600 13px/1 Jost,sans-serif}.zz i{position:absolute;left:0;top:0;font-style:normal;opacity:0;animation:zz 3.6s linear infinite}.zz i:nth-child(2){animation-delay:1.2s;font-size:16px}.zz i:nth-child(3){animation-delay:2.4s;font-size:19px}
+@keyframes zz{0%{opacity:0;transform:translate(0,0)}15%{opacity:.95}80%{opacity:.6}100%{opacity:0;transform:translate(16px,-34px)}}
+@media (prefers-reduced-motion:reduce){.zz i{animation:none;opacity:.9}.zz i:nth-child(2){transform:translate(7px,-12px)}.zz i:nth-child(3){transform:translate(15px,-26px)}}.logo{margin:0;line-height:0}.logo img{height:110px;width:auto;mix-blend-mode:multiply}
 nav{display:flex;gap:18px;overflow-x:auto;flex:1}nav a:first-child{margin-left:auto}nav a:last-child{margin-right:auto}
 nav a{flex:none;color:var(--muted);transition:color .2s;text-decoration:none;white-space:nowrap;font-size:15px;padding-block:8px}
 @media(max-width:900px){nav a:first-child{margin-left:0}nav a:last-child{margin-right:0}nav{flex-basis:100%;justify-content:flex-start;gap:20px;padding-bottom:2px}.bar{gap:6px}}
@@ -109,7 +115,7 @@ footer{border-top:1px solid var(--line);padding-block:28px;color:var(--muted);fo
 </head>
 <body>
 <div class="stars" id="stars" aria-hidden="true"></div>
-<div class="brand"><h1 class="logo"><img src="img/logo-libra.jpg" alt="Aetheria" width="563" height="704"></h1><p class="upto top">Up to 20% off</p></div><header><div class="w bar"><nav id="nav"></nav></div></header>
+<div class="brand"><h1 class="logo"><img src="img/logo-libra.jpg" alt="Aetheria" width="563" height="704"></h1><img class="sitcat" id="sitcat" src="img/cat-wave0.webp" alt="" aria-hidden="true" width="150" height="213"><p class="upto top">Up to 20% off</p></div><header><div class="w bar"><nav id="nav"></nav></div></header>
 <main id="main"></main>
 <section id="customize" class="cz"><div class="w" style="display:grid;gap:14px;max-width:640px">
 <div><h2>Customize your piece!</h2><p class="sub">Tell us your idea and we'll make it for you. The price depends on the design, and we'll confirm it with you in the chat.</p></div>
@@ -172,6 +178,13 @@ g.querySelector(".nx").addEventListener("click",()=>t.scrollTo({left:((i()+1)%n)
 /* Snow drift along the bottom of the offer: a finger pushes it aside, it piles up at the edges and flicks off snowballs, then slowly settles back */
 const off=document.getElementById("new-year");
 const cv=document.createElement("canvas");cv.className="cap";cv.setAttribute("aria-hidden","true");off.appendChild(cv);const wh=document.createElement("p");wh.className="wipe";wh.textContent="wipe the snow!";off.appendChild(wh);
+/* Ramilou says hi next to the logo: on arrival she closes her eyes, smiles and waves (tap her to wave again) */
+{const sc=document.getElementById("sitcat"),F=[0,1,2,3,4,5].map(i=>{const m=new Image();m.src=`img/cat-wave${i}.webp`;return m.src});
+ let busy=false;const wave=()=>{if(busy)return;busy=true;const seq=[1,2,3,4,5,4,3,2,3,4,5,4,3,2,1,1,1,0],t=[160,120,110,110,110,110,110,110,110,110,110,110,110,120,140,500,300,0];let k=0;
+  const step=()=>{sc.src=F[seq[k]];if(++k<seq.length)setTimeout(step,t[k-1]);else busy=false};step()};
+ if(!matchMedia("(prefers-reduced-motion: reduce)").matches)setTimeout(wave,700);sc.addEventListener("click",wave)}
+/* Ramilou naps on the snow, bottom left; she sinks with the snow when it is wiped under her */
+const nap=document.createElement("div");nap.className="nap";nap.setAttribute("aria-hidden","true");nap.innerHTML=`<img src="img/cat-nap.png" alt="" width="300" height="216"><span class="zz"><i>z</i><i>z</i><i>Z</i></span>`;off.appendChild(nap);
 const bl=document.createElement("canvas");bl.className="balls";bl.setAttribute("aria-hidden","true");off.appendChild(bl);
 const x=cv.getContext("2d"),bx=bl.getContext("2d");const CH=46,STEP=3,BASE=18;
 let W=0,cols=[],rest=[],balls=[],raf=0,lastX=null,touchT=0;
@@ -181,6 +194,7 @@ const setup=()=>{const r=off.getBoundingClientRect(),d=devicePixelRatio||1;W=r.w
 const draw=()=>{x.clearRect(0,0,W,CH);x.beginPath();x.moveTo(0,CH);
  for(let i=0;i<cols.length;i++){const px=i*STEP,py=CH-cols[i];if(i==0)x.lineTo(px,py);else{const qx=(i-.5)*STEP,qy=CH-(cols[i-1]+cols[i])/2;x.quadraticCurveTo((i-1)*STEP,CH-cols[i-1],qx,qy)}}
  x.lineTo(W,CH-cols[cols.length-1]);x.lineTo(W,CH);x.closePath();
+ {const a=Math.round(28/STEP),b=Math.min(cols.length,Math.round(118/STEP));let now=0,was=0;for(let i=a;i<b;i++){now+=cols[i];was+=rest[i]}nap.style.transform=`translateY(${Math.max(0,(was-now)/Math.max(1,b-a))*.9}px)`}
  const g=x.createLinearGradient(0,CH-34,0,CH);g.addColorStop(0,"#ffffff");g.addColorStop(1,"#e2e8ee");x.fillStyle=g;x.fill();
 };
 const settle=()=>{let moving=false;const max=2.2;
