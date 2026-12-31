@@ -14,7 +14,7 @@
 main{max-width:560px;margin:0 auto;padding:20px 16px 40px;display:grid;gap:12px}
 .logo{display:inline-block;line-height:0}.logo img{height:72px;width:auto;mix-blend-mode:multiply}
 .pics{display:grid;gap:10px}.pics img{width:100%;border-radius:14px;display:block}
-h1{font:600 38px/1.05 "Cormorant Garamond",Georgia,serif;margin:6px 0 0}.pr{margin:0;color:#7a6a5c;font-size:18px}.was{text-decoration:line-through;text-decoration-color:#c62828;text-decoration-thickness:2px;color:#9a8c80}.now{color:#1a1512;font-weight:600}.c{margin:0;color:#7a6a5c;font-size:14px}
+h1{font:600 38px/1.05 "Cormorant Garamond",Georgia,serif;margin:6px 0 0}.pr[hidden]{display:none}.pr{margin:0;color:#7a6a5c;font-size:18px}.was{text-decoration:line-through;text-decoration-color:#c62828;text-decoration-thickness:2px;color:#9a8c80}.now{color:#1a1512;font-weight:600}.c{margin:0;color:#7a6a5c;font-size:14px}
 .box{display:grid;gap:10px}.box[hidden]{display:none}.so{margin:0;font-weight:600;font-size:18px;color:#c62828}.n{font-size:13px;color:#7a6a5c;margin:0}.all{color:#2a211b}
 </style></head><body><main>
 <a class="logo" href="../"><img src="../img/logo-libra.jpg" alt="Aetheria" width="563" height="704"></a>
@@ -24,7 +24,7 @@ h1{font:600 38px/1.05 "Cormorant Garamond",Georgia,serif;margin:6px 0 0}.pr{marg
 <a class="all" href="../">See all pieces</a>
 </main><script src="../order.js?v=53a0f9fc"></script><script src="../sheet.js?v=8487659c"></script><script>{const d={"name":"Midnight Coral Tree","price":"$8","sale":false,"sold":false,"noorder":false,"chain":false,"colors":[],"link":"https://aetheria-lb.github.io/p/midnight-coral-tree.html"};
 const box=document.querySelector(".box"),so=document.querySelector(".so"),pr0=document.querySelector(".pr");if(pr0)pr0.innerHTML=Order.priceHTML(d.price,d.sale);Order.setup(box,d);
-const show=st=>{box.hidden=d.noorder||st!=="show";so.hidden=st==="show";so.textContent=st==="sold"?"Sold":"This piece isn't available right now."};show(d.sold?"sold":"show");
+const show=st=>{box.hidden=d.noorder||st!=="show";if(pr0)pr0.hidden=st==="sold";so.hidden=st==="show";so.textContent=st==="sold"?"Sold":"This piece isn't available right now."};show(d.sold?"sold":"show");
 Sheet.load().then(map=>{const r=map&&map["midnight-coral-tree"];if(!r)return;const v=Sheet.apply(r,{name:d.name,price:d.price});
  document.querySelector("h1").textContent=v.name;document.title=v.name+" · Aetheria";const pr=document.querySelector(".pr");if(pr)pr.innerHTML=Order.priceHTML(v.price,d.sale);
  show(v.status);if(v.status==="show")Order.setup(box,{...d,name:v.name,price:v.price})})}</script></body></html>
